@@ -24,6 +24,17 @@ func add_laser(laser: LaserPointer) -> void:
 	$LaserColor.update_color()
 
 
+func update_laser(laser: LaserPointer) -> void:
+	if laser not in lasers:
+		return
+	
+	enabled = true
+	
+	color = get_output()
+	$LaserColor.color = color
+	$LaserColor.update_color()
+
+
 func remove_laser(laser: LaserPointer) -> void:
 	var pos: int = lasers.find(laser)
 	if pos < 0:

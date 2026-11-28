@@ -77,6 +77,7 @@ func _update_length() -> float:
 		elif end_object is Gate:
 			current_gate = end_object
 			current_gate.add_laser(self)
+			current_gate.update_laser(self)
 		elif current_gate and end_object != current_gate:
 			current_gate.remove_laser(self)
 			current_gate = null
