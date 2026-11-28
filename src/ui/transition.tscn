@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://lla1srsuqpvw"]
+
+[ext_resource type="Script" uid="uid://dtvy2bh4fwyna" path="res://ui/transition.gd" id="1_dvrck"]
+
+[node name="Transition" type="CanvasModulate" unique_id=2089699099]
+script = ExtResource("1_dvrck")
+
+[connection signal="faded_out" from="." to="." method="_on_faded_out"]

@@ -31,4 +31,4 @@ func _on_body_entered(body: Node2D) -> void:
 		return
 	
 	in_teleport = true
-	get_tree().call_deferred("change_scene_to_file", next_scene)
+	Transition.transition_scene(next_scene)
