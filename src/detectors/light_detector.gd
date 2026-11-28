@@ -13,6 +13,13 @@ signal light_removed
 var detected: bool = false
 
 
+func _ready() -> void:
+	$ExpectedColor.color = expected_color
+	$ExpectedColor.update_color()
+	
+	super._ready()
+
+
 func get_output() -> LaserColor.LASER_COLOR:
 	var res: ColorModel.RGB = ColorModel.RGB.NONE
 	
