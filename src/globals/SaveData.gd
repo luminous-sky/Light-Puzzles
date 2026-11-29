@@ -10,6 +10,44 @@ enum DATA_KEYS {
 var current_data: Dictionary[DATA_KEYS, Variant] = {}
 
 
+
+# Takes in the name of the level
+func update_latest_level(level_name: String) -> void:
+	if DATA_KEYS.COMPLETED_LEVELS not in current_data:
+		current_data[DATA_KEYS.COMPLETED_LEVELS] = []
+	
+	if DATA_KEYS.CURRENT_LEVEL in current_data:
+		var current_set_level: String = current_data[DATA_KEYS.CURRENT_LEVEL]
+		if get_earlier_level(current_set_level, level_name) == level_name:
+			return
+		
+		var data: Array = current_data[DATA_KEYS.COMPLETED_LEVELS]
+		data.append(
+			current_data[DATA_KEYS.CURRENT_LEVEL]
+		)
+	
+	current_data[DATA_KEYS.CURRENT_LEVEL] = level_name
+	print(current_data)
+
+
+func get_earlier_level(name1: String, name2: String) -> String:
+	var cur_level: String = start_level_in_map
+	if len(cur_level) == 0:
+		return ""
+	
+	while cur_level in level_map:
+		if cur_level == name1:
+			return name1
+		
+		if cur_level == name2:
+			return name2
+		
+		cur_level = level_map[cur_level][1]
+	
+	return ""
+
+
+
 # NOTE: This uses resource UIDs
 ## A dictionary mapping levels to their name and next level.
 ## Initialized using init_level_map.
@@ -19,14 +57,13 @@ var level_map: Dictionary[String, Array] = {}
 ## Initialized using init_level_map.
 var level_uid_map: Dictionary[String, String] = {}
 
+# NOTE: This needs to be manually updated!
 ## The starting level in the map.
-var start_level_in_map: String = ""
+var start_level_in_map: String = "uid://ccwe3ywd7pphv"
 
 ## Initializes the level maps.
-func init_level_map(start_level: String) -> void:
-	start_level_in_map = start_level
-	
-	level_map = _generate_level_map(start_level)
+func init_level_map() -> void:
+	level_map = _generate_level_map(start_level_in_map)
 	for uid: String in level_map:
 		var level_name: StringName = level_map[uid][0]
 		level_uid_map[level_name] = uid

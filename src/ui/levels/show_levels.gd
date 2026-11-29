@@ -11,7 +11,7 @@ func _ready() -> void:
 			printerr("Cannot load levels as level map is not initialized!")
 			return
 		
-		SaveData.init_level_map(levels.start_scene)
+		SaveData.init_level_map()
 	
 	var counter = 1
 	

@@ -15,7 +15,7 @@ func _ready() -> void:
 		
 		return
 	
-	SaveData.init_level_map(start_scene)
+	SaveData.init_level_map()
 	
 	if first_focus:
 		grab_focus()
