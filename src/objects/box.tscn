@@ -7,6 +7,7 @@
 size = Vector2(24, 24)
 
 [node name="Box" type="CharacterBody2D" unique_id=1407811611]
+z_index = 2
 motion_mode = 1
 script = ExtResource("1_n2n8l")
 

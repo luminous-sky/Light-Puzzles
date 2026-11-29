@@ -21,6 +21,7 @@ texture = ExtResource("2_xgrc6")
 shape = SubResource("RectangleShape2D_h0och")
 
 [node name="ExpectedColor" parent="." unique_id=736237227 instance=ExtResource("3_wit0i")]
+z_index = 2
 position = Vector2(-8, 0)
 region_rect = Rect2(0, 0, 4, 12)
 

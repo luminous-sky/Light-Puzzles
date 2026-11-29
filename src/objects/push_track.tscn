@@ -1,16 +1,17 @@
 [gd_scene format=3 uid="uid://cew4nao57k8e8"]
 
-[ext_resource type="Texture2D" uid="uid://61mmrl58frd8" path="res://assets/lasers/yellow_laser.png" id="1_0bsms"]
 [ext_resource type="Script" uid="uid://bv3qy0gi6siiy" path="res://objects/push_track.gd" id="1_b6fue"]
+[ext_resource type="Texture2D" uid="uid://diw8wehh5leer" path="res://assets/track.png" id="2_b6fue"]
 
 [node name="PushTrack" type="StaticBody2D" unique_id=1968579405]
+z_index = 1
 collision_layer = 2
 collision_mask = 2
 script = ExtResource("1_b6fue")
 
 [node name="TrackSprite" type="Sprite2D" parent="." unique_id=1972264289]
 texture_repeat = 2
-texture = ExtResource("1_0bsms")
+texture = ExtResource("2_b6fue")
 centered = false
 offset = Vector2(0, -8)
 region_enabled = true

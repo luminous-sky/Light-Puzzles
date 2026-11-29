@@ -9,6 +9,7 @@
 size = Vector2(14, 6)
 
 [node name="Reflector" type="RigidBody2D" unique_id=271614537]
+z_index = 2
 script = ExtResource("1_ifd86")
 metadata/_custom_type_script = "uid://xwupwhmn0lqn"
 

@@ -8,6 +8,7 @@
 size = Vector2(12, 12)
 
 [node name="SubtractGate" type="RigidBody2D" unique_id=278080663]
+z_index = 2
 contact_monitor = true
 max_contacts_reported = 8
 script = ExtResource("1_q0aes")
