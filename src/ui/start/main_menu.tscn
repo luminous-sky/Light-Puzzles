@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://wywpidv415sv"]
+
+[ext_resource type="Script" uid="uid://d2bxvsgfp4a6w" path="res://ui/start/start_button.gd" id="1_lvuv7"]
+[ext_resource type="Script" uid="uid://cde5pcp0rnp8e" path="res://ui/start/settings_button.gd" id="2_pob6i"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pob6i"]
+bg_color = Color(0, 0, 0, 0.50980395)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ias7h"]
+bg_color = Color(0, 0, 0, 0.50980395)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.88470834, 0.7436598, 0.09391024, 1)
+
+[node name="MainMenu" type="Control" unique_id=2077219801]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="." unique_id=2064305334]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.73319995, 0.8986399, 0.94, 1)
+
+[node name="Title" type="Label" parent="." unique_id=362294976]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -206.0
+offset_top = 48.0
+offset_right = 206.0
+offset_bottom = 136.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 64
+text = "Laser Puzzles"
+
+[node name="StartButton" type="Button" parent="." unique_id=1096109170]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -109.0
+offset_top = 176.0
+offset_right = 109.0
+offset_bottom = 243.0
+grow_horizontal = 2
+focus_neighbor_bottom = NodePath("../SettingsButton")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_pob6i")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ias7h")
+theme_override_styles/focus = SubResource("StyleBoxFlat_ias7h")
+text = "Start Game"
+script = ExtResource("1_lvuv7")
+start_scene = "uid://ccwe3ywd7pphv"
+
+[node name="SettingsButton" type="Button" parent="." unique_id=867019638]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -109.0
+offset_top = 264.0
+offset_right = 109.0
+offset_bottom = 331.0
+grow_horizontal = 2
+focus_neighbor_top = NodePath("../StartButton")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_pob6i")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ias7h")
+theme_override_styles/focus = SubResource("StyleBoxFlat_ias7h")
+text = "Settings"
+script = ExtResource("2_pob6i")
+
+[connection signal="pressed" from="StartButton" to="StartButton" method="_on_pressed"]
