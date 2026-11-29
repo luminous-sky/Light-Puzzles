@@ -1,18 +1,9 @@
 [gd_scene format=3 uid="uid://wywpidv415sv"]
 
+[ext_resource type="StyleBox" uid="uid://rg44ev0ko1qy" path="res://ui/styles/base_style.tres" id="1_1iax0"]
 [ext_resource type="Script" uid="uid://d2bxvsgfp4a6w" path="res://ui/start/start_button.gd" id="1_lvuv7"]
+[ext_resource type="StyleBox" uid="uid://bwgye4d7re1pa" path="res://ui/styles/focus_style.tres" id="2_ghtlf"]
 [ext_resource type="Script" uid="uid://cde5pcp0rnp8e" path="res://ui/start/settings_button.gd" id="2_pob6i"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pob6i"]
-bg_color = Color(0, 0, 0, 0.50980395)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ias7h"]
-bg_color = Color(0, 0, 0, 0.50980395)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-border_color = Color(0.88470834, 0.7436598, 0.09391024, 1)
 
 [node name="MainMenu" type="Control" unique_id=2077219801]
 layout_mode = 3
@@ -57,9 +48,9 @@ offset_bottom = 243.0
 grow_horizontal = 2
 focus_neighbor_bottom = NodePath("../SettingsButton")
 theme_override_font_sizes/font_size = 30
-theme_override_styles/normal = SubResource("StyleBoxFlat_pob6i")
-theme_override_styles/hover = SubResource("StyleBoxFlat_ias7h")
-theme_override_styles/focus = SubResource("StyleBoxFlat_ias7h")
+theme_override_styles/normal = ExtResource("1_1iax0")
+theme_override_styles/hover = ExtResource("2_ghtlf")
+theme_override_styles/focus = ExtResource("2_ghtlf")
 text = "Start Game"
 script = ExtResource("1_lvuv7")
 start_scene = "uid://ccwe3ywd7pphv"
@@ -77,9 +68,9 @@ offset_bottom = 331.0
 grow_horizontal = 2
 focus_neighbor_top = NodePath("../StartButton")
 theme_override_font_sizes/font_size = 30
-theme_override_styles/normal = SubResource("StyleBoxFlat_pob6i")
-theme_override_styles/hover = SubResource("StyleBoxFlat_ias7h")
-theme_override_styles/focus = SubResource("StyleBoxFlat_ias7h")
+theme_override_styles/normal = ExtResource("1_1iax0")
+theme_override_styles/hover = ExtResource("2_ghtlf")
+theme_override_styles/focus = ExtResource("2_ghtlf")
 text = "Settings"
 script = ExtResource("2_pob6i")
 
