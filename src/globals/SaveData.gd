@@ -7,7 +7,36 @@ enum DATA_KEYS {
 }
 
 ## The current game's data.
-var current_data: Dictionary[DATA_KEYS, Variant] = {}
+var current_data: Dictionary[DATA_KEYS, Variant] = load_data()
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		save_data()
+
+
+const SAVE_FILE: StringName = "data.savefile"
+
+## Saves the current data to the save file
+func save_data() -> void:
+	var json_data: String = JSON.stringify(JSON.from_native(current_data))
+	
+	var file: FileAccess = FileAccess.open("user://" + SAVE_FILE, FileAccess.WRITE)
+	file.store_string(json_data)
+	file.close()
+
+
+## Loads the data stored in the save file
+func load_data() -> Dictionary[DATA_KEYS, Variant]:
+	var file: FileAccess = FileAccess.open("user://" + SAVE_FILE, FileAccess.READ)
+	if file == null:
+		return {}
+	
+	var json_data: String = file.get_as_text()
+	file.close()
+	
+	var data: Dictionary[DATA_KEYS, Variant] = JSON.to_native(JSON.parse_string(json_data))
+	
+	return data
 
 
 
@@ -27,7 +56,6 @@ func update_latest_level(level_name: String) -> void:
 		)
 	
 	current_data[DATA_KEYS.CURRENT_LEVEL] = level_name
-	print(current_data)
 
 
 func get_earlier_level(name1: String, name2: String) -> String:
