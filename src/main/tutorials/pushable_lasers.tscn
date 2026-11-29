@@ -59,7 +59,7 @@ position = Vector2(45, -147)
 [node name="SensorExit" parent="." unique_id=611996678 node_paths=PackedStringArray("detector") instance=ExtResource("6_7ibvn")]
 position = Vector2(39, -38)
 detector = NodePath("../LightDetector")
-next_scene = "uid://br67iir5a2hde"
+next_scene = "uid://cgduuueskajut"
 
 [node name="LightDetector" parent="." unique_id=278080663 instance=ExtResource("4_7il6a")]
 position = Vector2(194, -94)
