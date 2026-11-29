@@ -1,0 +1,138 @@
+[gd_scene format=3 uid="uid://b41f6l8srqtyk"]
+
+[ext_resource type="Script" uid="uid://bjbjyj40t14wt" path="res://ui/settings/volume_slider.gd" id="1_bjc66"]
+[ext_resource type="StyleBox" uid="uid://rg44ev0ko1qy" path="res://ui/styles/base_style.tres" id="1_fayoa"]
+[ext_resource type="Script" uid="uid://cs6rmkt74w8ax" path="res://ui/settings/settings.gd" id="1_gweul"]
+[ext_resource type="StyleBox" uid="uid://bwgye4d7re1pa" path="res://ui/styles/focus_style.tres" id="2_gweul"]
+
+[node name="Settings" type="Control" unique_id=373481054]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gweul")
+
+[node name="BackgroundMargins" type="MarginContainer" parent="." unique_id=1273125602]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="Borders" type="ColorRect" parent="BackgroundMargins" unique_id=466927153]
+layout_mode = 2
+color = Color(0.95, 0.8866667, 0, 1)
+
+[node name="Margins" type="MarginContainer" parent="." unique_id=1562987142]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="Background" type="ColorRect" parent="Margins" unique_id=324980153]
+layout_mode = 2
+color = Color(0.73319995, 0.8986399, 0.94, 1)
+
+[node name="ExitButton" type="Button" parent="Margins/Background" unique_id=2111290213]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -26.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = 39.0
+grow_horizontal = 0
+theme_override_styles/normal = ExtResource("1_fayoa")
+theme_override_styles/hover = ExtResource("2_gweul")
+theme_override_styles/focus = ExtResource("2_gweul")
+text = "X"
+
+[node name="Title" type="Label" parent="Margins/Background" unique_id=29081894]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -206.0
+offset_top = 16.0
+offset_right = 206.0
+offset_bottom = 104.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 64
+text = "Settings"
+horizontal_alignment = 1
+
+[node name="VolumeLabel" type="Label" parent="Margins/Background" unique_id=105777725]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -206.0
+offset_top = 128.0
+offset_right = 206.0
+offset_bottom = 173.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "Volume"
+horizontal_alignment = 1
+
+[node name="VolumeSlider" type="HSlider" parent="Margins/Background" unique_id=693217663]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -209.0
+offset_top = 184.0
+offset_right = 209.0
+offset_bottom = 200.0
+grow_horizontal = 2
+min_value = -100.0
+script = ExtResource("1_bjc66")
+
+[node name="SFXLabel" type="Label" parent="Margins/Background" unique_id=896366184]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -206.0
+offset_top = 232.0
+offset_right = 206.0
+offset_bottom = 277.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "Sound Effects"
+horizontal_alignment = 1
+
+[node name="SFXSlider" type="HSlider" parent="Margins/Background" unique_id=1461141197]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -209.0
+offset_top = 288.0
+offset_right = 209.0
+offset_bottom = 304.0
+grow_horizontal = 2
+min_value = -100.0
+script = ExtResource("1_bjc66")
+audio_bus_name = &"SFX"
+
+[connection signal="pressed" from="Margins/Background/ExitButton" to="." method="_on_exit_button_pressed"]
+[connection signal="value_changed" from="Margins/Background/VolumeSlider" to="Margins/Background/VolumeSlider" method="_on_value_changed"]
+[connection signal="value_changed" from="Margins/Background/SFXSlider" to="Margins/Background/SFXSlider" method="_on_value_changed"]

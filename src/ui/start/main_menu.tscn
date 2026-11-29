@@ -5,6 +5,7 @@
 [ext_resource type="StyleBox" uid="uid://bwgye4d7re1pa" path="res://ui/styles/focus_style.tres" id="2_ghtlf"]
 [ext_resource type="Script" uid="uid://cde5pcp0rnp8e" path="res://ui/start/settings_button.gd" id="2_pob6i"]
 [ext_resource type="Script" uid="uid://bfid75u8avrdk" path="res://ui/start/levels_button.gd" id="4_ghtlf"]
+[ext_resource type="PackedScene" uid="uid://b41f6l8srqtyk" path="res://ui/settings/settings.tscn" id="6_jhq1u"]
 
 [node name="MainMenu" type="Control" unique_id=2077219801]
 layout_mode = 3
@@ -36,6 +37,7 @@ grow_horizontal = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 64
 text = "Laser Puzzles"
+horizontal_alignment = 1
 
 [node name="StartButton" type="Button" parent="." unique_id=1096109170]
 layout_mode = 1
@@ -76,7 +78,6 @@ script = ExtResource("4_ghtlf")
 levels_scene = "uid://blhag2viiydv0"
 
 [node name="SettingsButton" type="Button" parent="." unique_id=867019638]
-visible = false
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -94,5 +95,10 @@ theme_override_styles/focus = ExtResource("2_ghtlf")
 text = "Settings"
 script = ExtResource("2_pob6i")
 
+[node name="Settings" parent="." unique_id=373481054 instance=ExtResource("6_jhq1u")]
+visible = false
+layout_mode = 1
+
 [connection signal="pressed" from="StartButton" to="StartButton" method="_on_pressed"]
 [connection signal="pressed" from="LevelsButton" to="LevelsButton" method="_on_pressed"]
+[connection signal="pressed" from="SettingsButton" to="SettingsButton" method="_on_pressed"]
