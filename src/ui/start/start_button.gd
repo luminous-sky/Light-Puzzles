@@ -15,9 +15,14 @@ func _ready() -> void:
 		
 		return
 	
+	SaveData.init_level_map(start_scene)
+	
 	if first_focus:
 		grab_focus()
 
 
 func _on_pressed() -> void:
+	if Transition.is_changing_scene():
+		return
+	
 	Transition.transition_scene(start_scene, 2.0)

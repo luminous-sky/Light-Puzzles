@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://d2bxvsgfp4a6w" path="res://ui/start/start_button.gd" id="1_lvuv7"]
 [ext_resource type="StyleBox" uid="uid://bwgye4d7re1pa" path="res://ui/styles/focus_style.tres" id="2_ghtlf"]
 [ext_resource type="Script" uid="uid://cde5pcp0rnp8e" path="res://ui/start/settings_button.gd" id="2_pob6i"]
+[ext_resource type="Script" uid="uid://bfid75u8avrdk" path="res://ui/start/levels_button.gd" id="4_ghtlf"]
 
 [node name="MainMenu" type="Control" unique_id=2077219801]
 layout_mode = 3
@@ -55,8 +56,7 @@ text = "Start Game"
 script = ExtResource("1_lvuv7")
 start_scene = "uid://ccwe3ywd7pphv"
 
-[node name="SettingsButton" type="Button" parent="." unique_id=867019638]
-visible = false
+[node name="LevelsButton" type="Button" parent="." unique_id=239622091]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -65,6 +65,26 @@ offset_left = -109.0
 offset_top = 264.0
 offset_right = 109.0
 offset_bottom = 331.0
+grow_horizontal = 2
+focus_neighbor_bottom = NodePath("../SettingsButton")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = ExtResource("1_1iax0")
+theme_override_styles/hover = ExtResource("2_ghtlf")
+theme_override_styles/focus = ExtResource("2_ghtlf")
+text = "Levels"
+script = ExtResource("4_ghtlf")
+levels_scene = "uid://blhag2viiydv0"
+
+[node name="SettingsButton" type="Button" parent="." unique_id=867019638]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -109.0
+offset_top = 352.0
+offset_right = 109.0
+offset_bottom = 419.0
 grow_horizontal = 2
 focus_neighbor_top = NodePath("../StartButton")
 theme_override_font_sizes/font_size = 30
@@ -75,3 +95,4 @@ text = "Settings"
 script = ExtResource("2_pob6i")
 
 [connection signal="pressed" from="StartButton" to="StartButton" method="_on_pressed"]
+[connection signal="pressed" from="LevelsButton" to="LevelsButton" method="_on_pressed"]

@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://blhag2viiydv0"]
+
+[ext_resource type="Script" uid="uid://bjmp1ucp8rkye" path="res://ui/levels/show_levels.gd" id="1_2tyw7"]
+[ext_resource type="Script" uid="uid://8hn00uufvyxu" path="res://ui/levels/levels.gd" id="1_4wel7"]
+[ext_resource type="StyleBox" uid="uid://rg44ev0ko1qy" path="res://ui/styles/base_style.tres" id="2_4wel7"]
+[ext_resource type="StyleBox" uid="uid://bwgye4d7re1pa" path="res://ui/styles/focus_style.tres" id="3_b5hqg"]
+[ext_resource type="Script" uid="uid://bobhoymvb4eiv" path="res://ui/focus_button.gd" id="4_48mtt"]
+
+[node name="Levels" type="Control" unique_id=818052770]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4wel7")
+start_scene = "uid://ccwe3ywd7pphv"
+
+[node name="Background" type="ColorRect" parent="." unique_id=1440658467]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.73319995, 0.8986399, 0.94, 1)
+
+[node name="Title" type="Label" parent="." unique_id=662174426]
+z_index = 1
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -206.0
+offset_top = 16.0
+offset_right = 206.0
+offset_bottom = 104.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 64
+text = "Levels"
+horizontal_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=772761438]
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 119.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HFlowContainer" type="HFlowContainer" parent="ScrollContainer" unique_id=401065743]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_2tyw7")
+
+[node name="Level" type="MarginContainer" parent="ScrollContainer/HFlowContainer" unique_id=1972275625]
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Button" type="Button" parent="ScrollContainer/HFlowContainer/Level" unique_id=152572234]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = ExtResource("2_4wel7")
+theme_override_styles/hover = ExtResource("3_b5hqg")
+theme_override_styles/focus = ExtResource("3_b5hqg")
+text = " 1 "
+script = ExtResource("4_48mtt")

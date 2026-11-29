@@ -12,6 +12,10 @@ var fade_scene: String = ""
 var fade_time: float = 0.0
 
 
+func is_changing_scene() -> bool:
+	return len(fade_scene) > 0
+
+
 func fade_out(time: float = 1.0) -> void:
 	var tween = create_tween()
 	tween.tween_property(self, "color", shown_color, time)
