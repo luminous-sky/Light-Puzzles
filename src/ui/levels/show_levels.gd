@@ -28,7 +28,10 @@ func _ready() -> void:
 		var new_button: Button = new_margins.get_node("Button")
 		new_button.text = " " + str(counter) + " "
 		
-		new_button.pressed.connect(change_levels.bind(cur_level))
+		if SaveData.is_level_completed(cur_level) or SaveData.is_current_level(cur_level):
+			new_button.pressed.connect(change_levels.bind(cur_level))
+		else:
+			new_button.disabled = true
 		
 		add_child(new_margins)
 		new_margins.visible = true

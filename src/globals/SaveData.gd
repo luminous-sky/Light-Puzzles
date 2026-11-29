@@ -75,6 +75,14 @@ func get_earlier_level(name1: String, name2: String) -> String:
 	return ""
 
 
+func is_level_completed(level: String) -> bool:
+	var completed: Array = current_data[DATA_KEYS.COMPLETED_LEVELS]
+	return (completed != null and level in completed)
+
+
+func is_current_level(level: String) -> bool:
+	return level == current_data[DATA_KEYS.CURRENT_LEVEL]
+
 
 # NOTE: This uses resource UIDs
 ## A dictionary mapping levels to their name and next level.
