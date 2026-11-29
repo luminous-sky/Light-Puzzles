@@ -8,7 +8,6 @@ extends CharacterBody2D
 ## Moves an object using the velocity vector and velocity_multiplier.
 func push(dir: Vector2, multiplier: float = velocity_multiplier) -> void:
 	velocity = multiplier * dir
-	print(velocity)
 	move_and_slide()
 
 
