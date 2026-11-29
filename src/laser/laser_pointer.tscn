@@ -8,6 +8,8 @@
 size = Vector2(12, 12)
 
 [node name="LaserPointer" type="RigidBody2D" unique_id=829949379]
+lock_rotation = true
+freeze = true
 script = ExtResource("1_kvh7j")
 
 [node name="Block" type="Sprite2D" parent="." unique_id=640487330]

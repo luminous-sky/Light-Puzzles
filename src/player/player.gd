@@ -18,6 +18,11 @@ func _physics_process(_delta: float) -> void:
 	if collided:
 		var col: Object = get_last_slide_collision().get_collider()
 		if col is not PhysicsObject:
+			# NOTE: Pushable objects are RigidBody2D nodes with the "pushable" and "impulse" metadata
+			# NOTE: Use linear dampening to control the object's friction
+			if col is RigidBody2D and col.get_meta("pushable", false):
+				col.apply_central_impulse(velocity.normalized() * col.get_meta("impulse", 0.0))
+			
 			return
 		
 		var object: PhysicsObject = col as PhysicsObject

@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bgkvgkc1p7n5e"]
+
+[ext_resource type="Script" uid="uid://xwupwhmn0lqn" path="res://laser/laser_pointer.gd" id="1_ee4od"]
+[ext_resource type="Texture2D" uid="uid://drlhpusln6tig" path="res://assets/laser_pointer.png" id="2_b5v3r"]
+[ext_resource type="PackedScene" uid="uid://c452n4sularn0" path="res://laser/laser_color.tscn" id="3_26e4y"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_moqhw"]
+size = Vector2(12, 12)
+
+[node name="PushLaserPointer" type="RigidBody2D" unique_id=829949379]
+collision_mask = 3
+lock_rotation = true
+script = ExtResource("1_ee4od")
+metadata/pushable = true
+metadata/impulse = 3.0
+
+[node name="Block" type="Sprite2D" parent="." unique_id=640487330]
+texture = ExtResource("2_b5v3r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1301223146]
+shape = SubResource("RectangleShape2D_moqhw")
+
+[node name="LaserColor" parent="." unique_id=736237227 instance=ExtResource("3_26e4y")]
+position = Vector2(8, 0)
+
+[node name="RayCast" type="RayCast2D" parent="." unique_id=1339955392]
+position = Vector2(8, 0)
+target_position = Vector2(16, 0)
