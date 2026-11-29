@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://b4di2dhj7i3b5" path="res://exits/sensor_exit.tscn" id="5_l8fa7"]
 [ext_resource type="PackedScene" uid="uid://cg2t7kagpoyf7" path="res://objects/reflector.tscn" id="6_hmsk3"]
 [ext_resource type="PackedScene" uid="uid://duyb41uue2v4v" path="res://objects/box.tscn" id="7_fwtw3"]
+[ext_resource type="PackedScene" uid="uid://c8j8pqwgkehpc" path="res://ui/pause/pause.tscn" id="8_a1l3h"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_c651c"]
 texture = ExtResource("1_ruw2k")
@@ -71,3 +72,7 @@ rotation = -3.926991
 
 [node name="Box" parent="." unique_id=1407811611 instance=ExtResource("7_fwtw3")]
 position = Vector2(151, -317)
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=2016238181]
+
+[node name="Pause" parent="UI" unique_id=1620212949 instance=ExtResource("8_a1l3h")]

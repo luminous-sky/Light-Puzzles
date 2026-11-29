@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://ckpu047yggpet" path="res://detectors/light_detector.tscn" id="4_amy5h"]
 [ext_resource type="PackedScene" uid="uid://c61dqmjejmjks" path="res://laser/laser_pointer.tscn" id="5_8dfyg"]
 [ext_resource type="PackedScene" uid="uid://duyb41uue2v4v" path="res://objects/box.tscn" id="6_fub2p"]
+[ext_resource type="PackedScene" uid="uid://c8j8pqwgkehpc" path="res://ui/pause/pause.tscn" id="7_s8e66"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_c651c"]
 texture = ExtResource("1_txm67")
@@ -60,3 +61,7 @@ color = 1
 position = Vector2(537, -206)
 detector = NodePath("../LightDetector")
 next_scene = "uid://dsnbcsk17udm1"
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=146849558]
+
+[node name="Pause" parent="UI" unique_id=1620212949 instance=ExtResource("7_s8e66")]

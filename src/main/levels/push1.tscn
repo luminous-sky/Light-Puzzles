@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://ckpu047yggpet" path="res://detectors/light_detector.tscn" id="3_3tapw"]
 [ext_resource type="PackedScene" uid="uid://b4di2dhj7i3b5" path="res://exits/sensor_exit.tscn" id="5_526ss"]
 [ext_resource type="PackedScene" uid="uid://duyb41uue2v4v" path="res://objects/box.tscn" id="7_njucx"]
+[ext_resource type="PackedScene" uid="uid://c8j8pqwgkehpc" path="res://ui/pause/pause.tscn" id="8_0wlpo"]
 [ext_resource type="PackedScene" uid="uid://cew4nao57k8e8" path="res://objects/push_track.tscn" id="8_3tapw"]
 [ext_resource type="PackedScene" uid="uid://bgkvgkc1p7n5e" path="res://laser/push_laser_pointer.tscn" id="9_165yl"]
 
@@ -136,3 +137,7 @@ shape = SubResource("RectangleShape2D_hkife")
 position = Vector2(327, -174)
 rotation = 3.1415927
 color = 2
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1640042824]
+
+[node name="Pause" parent="UI" unique_id=1620212949 instance=ExtResource("8_0wlpo")]
