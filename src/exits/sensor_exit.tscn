@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b4di2dhj7i3b5"]
 
 [ext_resource type="Script" uid="uid://cs2ww0wp4f8y0" path="res://exits/sensor_exit.gd" id="1_sf4rs"]
+[ext_resource type="AudioStream" uid="uid://dfeumwx7e31d1" path="res://assets/sfx/win.mp3" id="2_p265l"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ob5m5"]
 load_path = "res://.godot/imported/exit.png-851c039c90041d896886fb5ebf4f1311.ctex"
@@ -16,5 +17,9 @@ texture = SubResource("CompressedTexture2D_ob5m5")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1417371635]
 shape = SubResource("RectangleShape2D_moqhw")
+
+[node name="WinAudio" type="AudioStreamPlayer2D" parent="." unique_id=925284707]
+stream = ExtResource("2_p265l")
+bus = &"SFX"
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

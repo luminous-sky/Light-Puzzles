@@ -15,8 +15,14 @@ func _ready() -> void:
 
 
 func enable_exit() -> void:
+	if monitoring and visible:
+		return
+	
 	monitoring = true
 	visible = true
+	
+	if start_disabled and not $WinAudio.playing:
+		$WinAudio.play()
 
 func disable_exit() -> void:
 	monitoring = false
