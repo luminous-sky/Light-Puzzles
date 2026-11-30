@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Light Puzzles"
-run/main_scene="uid://ccwe3ywd7pphv"
+run/main_scene="uid://wywpidv415sv"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
