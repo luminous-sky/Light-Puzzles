@@ -8,6 +8,9 @@ Currently, only basic puzzle features have been implemented, like laser pointers
 ![Sample picture of a laser puzzle](./screenshots/sliding_puzzle.jpg)
 ![Level selector](./screenshots/level_selector.jpg)
 
+## Running
+
+Releases of the game can be found on its [itch.io page](https://fractured-sky.itch.io/light-puzzles).
 
 ## Exporting
 
