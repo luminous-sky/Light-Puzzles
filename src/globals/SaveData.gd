@@ -76,11 +76,18 @@ func get_earlier_level(name1: String, name2: String) -> String:
 
 
 func is_level_completed(level: String) -> bool:
+	if not DATA_KEYS.COMPLETED_LEVELS in current_data:
+		current_data[DATA_KEYS.COMPLETED_LEVELS] = []
+		return false
+	
 	var completed: Array = current_data[DATA_KEYS.COMPLETED_LEVELS]
 	return (completed != null and level in completed)
 
 
 func is_current_level(level: String) -> bool:
+	if not DATA_KEYS.CURRENT_LEVEL in current_data:
+		current_data[DATA_KEYS.CURRENT_LEVEL] = start_level_in_map
+	
 	return level == current_data[DATA_KEYS.CURRENT_LEVEL]
 
 
