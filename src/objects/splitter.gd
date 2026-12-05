@@ -7,14 +7,18 @@ extends RigidBody2D
 var lasers: Array[LaserPointer] = []
 var outputs: Array[LaserPointer] = []
 
+var lengths: Dictionary[LaserPointer, float] = {}
+
 @onready var output: LaserPointer = $Output
 
 
 func _ready() -> void:
+	var middle_offset = 4 * (output_amount-1)
+	
 	for i in range(output_amount):
 		var output_laser = output.duplicate()
 		
-		output_laser.position.x = 8*i - 4
+		output_laser.position.x = 8*i - middle_offset
 		
 		add_child(output_laser)
 		outputs.append(output_laser)
@@ -23,20 +27,26 @@ func _ready() -> void:
 ## Adjusts the output lasers based on what colors currently interact with the splitter.
 ## Returns each raycast's collided object or an empty array if there were no collisions.
 func update_laser(laser: LaserPointer, new_len: float) -> Array[Object]:
-	if laser not in lasers:
-		lasers.append(laser)
+	if laser:
+		if laser not in lasers:
+			lasers.append(laser)
+		
+		lengths[laser] = new_len
 	
 	var color_sum = ColorModel.RGB.NONE
 	for laser_ptr in lasers:
 		color_sum = ColorModel.add_rgb(color_sum, laser_ptr.color as ColorModel.RGB)
 	
+	var max_len = lengths.values().max()
 	for i in range(output_amount):
+		outputs[i].visible = true
+		outputs[i].update_raycast_length(max_len)
+		
 		if outputs[i].color == (color_sum as LaserColor.LASER_COLOR):
 			continue
 		
 		outputs[i].color = (color_sum as LaserColor.LASER_COLOR)
 		outputs[i].update_laser_color()
-		outputs[i].visible = true
 	
 	return []
 
@@ -49,3 +59,10 @@ func remove_laser(laser: LaserPointer) -> void:
 	lasers.remove_at(
 		lasers.find(laser)
 	)
+	lengths.erase(laser)
+	
+	if lasers:
+		update_laser(null, 0.0)
+	else:
+		for i in range(output_amount):
+			outputs[i].visible = false

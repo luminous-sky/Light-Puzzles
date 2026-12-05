@@ -138,3 +138,4 @@ shape = SubResource("RectangleShape2D_n2a8m")
 
 [node name="Splitter" parent="." unique_id=586231917 instance=ExtResource("13_ee8ee")]
 position = Vector2(41, -274)
+output_amount = 3

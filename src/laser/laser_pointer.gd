@@ -19,6 +19,9 @@ var current_gate: Gate = null
 ## The current reflector that this laser pointer hits.
 var current_reflector: Reflector = null
 
+## The current splitter that this laser pointer hits.
+var current_splitter: Splitter = null
+
 
 ## The original target position of the RayCast2D.
 @onready var original_target: Vector2 = $RayCast.target_position.normalized()
@@ -70,6 +73,12 @@ func _update_length() -> float:
 		if current_gate:
 			current_gate.remove_laser(self)
 			current_gate = null
+		elif current_reflector:
+			current_reflector.remove_laser(self)
+			current_reflector = null
+		elif current_splitter:
+			current_splitter.remove_laser(self)
+			current_splitter = null
 	else:
 		var offset: Vector2 = $RayCast.get_collision_point() - $RayCast.global_position
 		length = offset.length()
@@ -81,6 +90,7 @@ func _update_length() -> float:
 				self, $RayCast.get_collision_point(), max_length - length
 			)
 		elif end_object is Splitter:
+			current_splitter = end_object
 			end_object.update_laser(self, max_length - length)
 		elif end_object is Gate:
 			current_gate = end_object
@@ -92,6 +102,9 @@ func _update_length() -> float:
 		elif current_reflector and end_object != current_reflector:
 			current_reflector.remove_laser(self)
 			current_reflector = null
+		elif current_splitter and end_object != current_splitter:
+			current_splitter.remove_laser(self)
+			current_splitter = null
 	
 	$LaserColor.set_length(length)
 	
