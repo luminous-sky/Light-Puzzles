@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://kki2ay2xbips"]
+
+[ext_resource type="Script" uid="uid://c4t3ftcnk3wh5" path="res://objects/splitter.gd" id="1_4b0ri"]
+[ext_resource type="Script" uid="uid://xwupwhmn0lqn" path="res://laser/laser_pointer.gd" id="3_vdqnp"]
+[ext_resource type="PackedScene" uid="uid://c452n4sularn0" path="res://laser/laser_color.tscn" id="4_q706q"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_4b0ri"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_agid5"]
+size = Vector2(16, 16)
+
+[node name="Splitter" type="RigidBody2D" unique_id=586231917]
+z_index = 2
+script = ExtResource("1_4b0ri")
+
+[node name="Block" type="Sprite2D" parent="." unique_id=870472454]
+texture = SubResource("PlaceholderTexture2D_4b0ri")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=919120322]
+shape = SubResource("RectangleShape2D_agid5")
+
+[node name="Output" type="RigidBody2D" parent="." unique_id=1876686539]
+visible = false
+position = Vector2(0, -8)
+script = ExtResource("3_vdqnp")
+metadata/_custom_type_script = "uid://xwupwhmn0lqn"
+
+[node name="LaserColor" parent="Output" unique_id=736237227 instance=ExtResource("4_q706q")]
+rotation = -1.5707964
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="RayCast" type="RayCast2D" parent="Output" unique_id=207931447]
+scale = Vector2(0.99999994, 0.99999994)
+target_position = Vector2(0, -16)

@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://cg2t7kagpoyf7" path="res://objects/reflector.tscn" id="9_j7xew"]
 [ext_resource type="PackedScene" uid="uid://c01ocphc7djnd" path="res://objects/slide_box.tscn" id="10_alk56"]
 [ext_resource type="PackedScene" uid="uid://cew4nao57k8e8" path="res://objects/push_track.tscn" id="12_jvo75"]
+[ext_resource type="PackedScene" uid="uid://kki2ay2xbips" path="res://objects/splitter.tscn" id="13_ee8ee"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_c651c"]
 texture = ExtResource("1_phd7u")
@@ -134,3 +135,6 @@ shape = SubResource("RectangleShape2D_ee8ee")
 [node name="Right" type="CollisionShape2D" parent="PushTrack" unique_id=1667148244]
 position = Vector2(37, 10)
 shape = SubResource("RectangleShape2D_n2a8m")
+
+[node name="Splitter" parent="." unique_id=586231917 instance=ExtResource("13_ee8ee")]
+position = Vector2(41, -274)

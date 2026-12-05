@@ -41,6 +41,12 @@ func update_raycast_length(new_len: float) -> void:
 	$RayCast.target_position = new_len * original_target
 
 
+## Refreshes this laser pointer's color.
+func update_laser_color() -> void:
+	$LaserColor.color = color
+	$LaserColor.update_color()
+
+
 ## Updates the laser's length based to either max_length or to the RayCast2D's target.
 ## Returns the new laser length.
 func _update_length() -> float:
@@ -74,6 +80,8 @@ func _update_length() -> float:
 			end_object.update_laser(
 				self, $RayCast.get_collision_point(), max_length - length
 			)
+		elif end_object is Splitter:
+			end_object.update_laser(self, max_length - length)
 		elif end_object is Gate:
 			current_gate = end_object
 			current_gate.add_laser(self)
