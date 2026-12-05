@@ -37,10 +37,15 @@ func update_laser(laser: LaserPointer, new_len: float) -> Array[Object]:
 	for laser_ptr in lasers:
 		color_sum = ColorModel.add_rgb(color_sum, laser_ptr.color as ColorModel.RGB)
 	
+	var collisions: Array[Object] = []
+	
 	var max_len = lengths.values().max()
 	for i in range(output_amount):
 		outputs[i].visible = true
 		outputs[i].update_raycast_length(max_len)
+		
+		var raycast: RayCast2D = outputs[i].get_node("RayCast")
+		collisions.append(raycast.get_collider())
 		
 		if outputs[i].color == (color_sum as LaserColor.LASER_COLOR):
 			continue
@@ -48,7 +53,7 @@ func update_laser(laser: LaserPointer, new_len: float) -> Array[Object]:
 		outputs[i].color = (color_sum as LaserColor.LASER_COLOR)
 		outputs[i].update_laser_color()
 	
-	return []
+	return collisions
 
 
 ## Removes a laser from this mirror.
