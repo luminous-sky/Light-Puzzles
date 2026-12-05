@@ -1,5 +1,8 @@
 # Light-Puzzles
 
+> **NOTE:** If you want to see an earlier version of this game, please pick an earlier branch!\
+> For example, to see the version for **week 6** of HackClub Terra, please go to the [week-6 branch](https://github.com/luminous-sky/Light-Puzzles/tree/week-6).
+
 A puzzle game built in Godot based around lasers and color mixing.
 
 Currently, only basic puzzle features have been implemented, like laser pointers, detectors, and RGB color addition.
