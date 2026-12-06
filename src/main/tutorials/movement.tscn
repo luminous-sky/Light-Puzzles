@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://ccwe3ywd7pphv"]
 
 [ext_resource type="Texture2D" uid="uid://g5htibrxi441" path="res://assets/tile.png" id="1_dxxjv"]
-[ext_resource type="Script" uid="uid://c6lmo57atdmhd" path="res://main/level.gd" id="1_n5r7b"]
+[ext_resource type="Script" uid="uid://cnb5n67blawwe" path="res://main/tutorials/movement.gd" id="1_n5r7b"]
 [ext_resource type="PackedScene" uid="uid://uvkhx2fvwgk2" path="res://player/player.tscn" id="2_pi31v"]
 [ext_resource type="PackedScene" uid="uid://b3achccs6vypi" path="res://exits/base_exit.tscn" id="3_n5r7b"]
 [ext_resource type="PackedScene" uid="uid://c8j8pqwgkehpc" path="res://ui/pause/pause.tscn" id="4_pi31v"]
