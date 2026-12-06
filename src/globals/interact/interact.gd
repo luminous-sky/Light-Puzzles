@@ -1,3 +1,4 @@
+class_name Interact
 extends Control
 
 
@@ -8,7 +9,7 @@ var current_status: Status = null
 
 
 func _ready() -> void:
-	get_tree().scene_changed.connect(_on_scene_changed)
+	visible = false
 
 
 ## Returns whether the interact screen was updated.
@@ -52,7 +53,3 @@ func _display() -> void:
 	
 	current_status.initialize_status(node)
 	current_status.visible = true
-
-
-func _on_scene_changed() -> void:
-	_clear_variables()
