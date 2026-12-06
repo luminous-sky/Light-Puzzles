@@ -22,3 +22,16 @@ static func add_rgb(c1: RGB, c2: RGB) -> RGB:
 ## Subtracts the second RGB color from the first RGB color
 static func sub_rgb(c1: RGB, c2: RGB) -> RGB:
 	return (c1 & (~c2)) as RGB
+
+
+## Splits an RGB color into its base components in [R, G, B, Yellow, Magenta, Cyan, White] format
+static func split_rgb(c: RGB) -> Array[RGB]:
+	return [
+		(c & RGB.RED) as RGB,
+		(c & RGB.GREEN) as RGB,
+		(c & RGB.BLUE) as RGB,
+		(c & RGB.YELLOW) as RGB,
+		(c & RGB.MAGENTA) as RGB,
+		(c & RGB.CYAN) as RGB,
+		(c & RGB.WHITE) as RGB,
+	]

@@ -10,6 +10,8 @@ signal light_removed
 @export var expected_color: LaserColor.LASER_COLOR = LaserColor.LASER_COLOR.NONE
 @export var output_color: LaserColor.LASER_COLOR = LaserColor.LASER_COLOR.NONE
 
+var seen_color: LaserColor.LASER_COLOR = LaserColor.LASER_COLOR.NONE
+
 var detected: bool = false
 
 
@@ -36,6 +38,7 @@ func get_output() -> LaserColor.LASER_COLOR:
 		return LaserColor.LASER_COLOR.NONE
 	
 	var res_conv: LaserColor.LASER_COLOR = res as LaserColor.LASER_COLOR
+	seen_color = res_conv
 	if res_conv != expected_color:
 		if detected:
 			light_removed.emit()

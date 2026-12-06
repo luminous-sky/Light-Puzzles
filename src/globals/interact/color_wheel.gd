@@ -10,13 +10,13 @@ extends Control
 
 
 @onready var textures: Dictionary[ColorModel.RGB, TextureRect] = {
-	ColorModel.RGB.RED: $Red,
-	ColorModel.RGB.GREEN: $Green,
-	ColorModel.RGB.BLUE: $Blue,
-	ColorModel.RGB.YELLOW: $Yellow,
-	ColorModel.RGB.MAGENTA: $Magenta,
-	ColorModel.RGB.CYAN: $Cyan,
-	ColorModel.RGB.WHITE: $White,
+	ColorModel.RGB.RED: $Colors/Red,
+	ColorModel.RGB.GREEN: $Colors/Green,
+	ColorModel.RGB.BLUE: $Colors/Blue,
+	ColorModel.RGB.YELLOW: $Colors/Yellow,
+	ColorModel.RGB.MAGENTA: $Colors/Magenta,
+	ColorModel.RGB.CYAN: $Colors/Cyan,
+	ColorModel.RGB.WHITE: $Colors/White,
 }
 
 
