@@ -2,6 +2,9 @@ class_name Interact
 extends Control
 
 
+@onready var title: Label = $Background/Title
+
+
 var add_gate: AddGate = null
 var detector: LightDetector = null
 
@@ -9,7 +12,7 @@ var current_status: Status = null
 
 
 func _ready() -> void:
-	visible = false
+	_clear_variables(true)
 
 
 ## Returns whether the interact screen was updated.
@@ -45,6 +48,7 @@ func _clear_variables(hide_ui: bool = true) -> void:
 func _display() -> void:
 	var node: Node2D = null
 	if detector:
+		title.text = "Light Detector"
 		current_status = $Background/State/StatusDetector
 		node = detector
 	
@@ -53,3 +57,4 @@ func _display() -> void:
 	
 	current_status.initialize_status(node)
 	current_status.visible = true
+	visible = true

@@ -15,6 +15,10 @@ var seen_color: LaserColor.LASER_COLOR = LaserColor.LASER_COLOR.NONE
 var detected: bool = false
 
 
+## The interact UI to use to display information about the detector.
+@export var interact_ui: Interact = null
+
+
 func _ready() -> void:
 	$ExpectedColor.color = expected_color
 	$ExpectedColor.update_color()
@@ -52,3 +56,11 @@ func get_output() -> LaserColor.LASER_COLOR:
 	
 	enabled = show_output
 	return output_color
+
+
+func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
+	if not event.is_action_pressed("interact"):
+		return
+	
+	if interact_ui:
+		interact_ui.set_current_node(self)
