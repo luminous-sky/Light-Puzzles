@@ -5,10 +5,14 @@
 [ext_resource type="PackedScene" uid="uid://uvkhx2fvwgk2" path="res://player/player.tscn" id="2_fdxuj"]
 [ext_resource type="PackedScene" uid="uid://ckpu047yggpet" path="res://detectors/light_detector.tscn" id="3_7els1"]
 [ext_resource type="PackedScene" uid="uid://c61dqmjejmjks" path="res://laser/laser_pointer.tscn" id="4_rhm0o"]
+[ext_resource type="PackedScene" uid="uid://bgkvgkc1p7n5e" path="res://laser/push_laser_pointer.tscn" id="5_dcua3"]
 [ext_resource type="PackedScene" uid="uid://b4di2dhj7i3b5" path="res://exits/sensor_exit.tscn" id="5_l8fa7"]
+[ext_resource type="PackedScene" uid="uid://cew4nao57k8e8" path="res://objects/push_track.tscn" id="6_4wpen"]
 [ext_resource type="PackedScene" uid="uid://cg2t7kagpoyf7" path="res://objects/reflector.tscn" id="6_hmsk3"]
 [ext_resource type="PackedScene" uid="uid://duyb41uue2v4v" path="res://objects/box.tscn" id="7_fwtw3"]
 [ext_resource type="PackedScene" uid="uid://c8j8pqwgkehpc" path="res://ui/pause/pause.tscn" id="8_a1l3h"]
+[ext_resource type="PackedScene" uid="uid://kki2ay2xbips" path="res://objects/splitter.tscn" id="10_n2ynk"]
+[ext_resource type="PackedScene" uid="uid://cwhagnkmmim12" path="res://gates/add_gate.tscn" id="13_4wpen"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_c651c"]
 texture = ExtResource("1_ruw2k")
@@ -18,6 +22,18 @@ texture = ExtResource("1_ruw2k")
 sources/0 = SubResource("TileSetAtlasSource_c651c")
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_moqhw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l344i"]
+size = Vector2(8, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gjbwa"]
+size = Vector2(8, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m50m4"]
+size = Vector2(120, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_64xwp"]
+size = Vector2(120, 8)
 
 [node name="Basic1" type="Node2D" unique_id=1650180587 node_paths=PackedStringArray("level_exit")]
 script = ExtResource("1_2trn8")
@@ -50,27 +66,85 @@ shape = SubResource("WorldBoundaryShape2D_moqhw")
 position = Vector2(46, -387)
 
 [node name="LightDetector2" parent="." unique_id=481483695 instance=ExtResource("3_7els1")]
-position = Vector2(152, -194)
+position = Vector2(265, -286)
+rotation = 1.5707964
+expected_color = 5
+output_color = 5
+
+[node name="LightDetector3" parent="." unique_id=278080663 instance=ExtResource("3_7els1")]
+position = Vector2(265, -193)
 rotation = 1.5707964
 show_output = false
-expected_color = 2
+expected_color = 7
 
-[node name="LaserPointer" parent="." unique_id=829949379 instance=ExtResource("4_rhm0o")]
-position = Vector2(265, -414)
-rotation = 1.5707964
+[node name="PushLaserPointer" parent="." unique_id=829949379 instance=ExtResource("5_dcua3")]
+position = Vector2(19, -193)
+color = 1
+
+[node name="PushTrack" parent="." unique_id=1968579405 node_paths=PackedStringArray("start_shape", "end_shape", "left_shape", "right_shape") instance=ExtResource("6_4wpen")]
+position = Vector2(19, -183)
+rotation = -1.5707964
+start_shape = NodePath("Start")
+end_shape = NodePath("End")
+left_shape = NodePath("Left")
+right_shape = NodePath("Right")
+
+[node name="Start" type="CollisionShape2D" parent="PushTrack" unique_id=383178268]
+position = Vector2(0, 4.3711387e-07)
+shape = SubResource("RectangleShape2D_l344i")
+
+[node name="End" type="CollisionShape2D" parent="PushTrack" unique_id=1253942090]
+position = Vector2(112, 7.6293945e-06)
+shape = SubResource("RectangleShape2D_gjbwa")
+
+[node name="Left" type="CollisionShape2D" parent="PushTrack" unique_id=2003993718]
+position = Vector2(56, -10)
+shape = SubResource("RectangleShape2D_m50m4")
+
+[node name="Right" type="CollisionShape2D" parent="PushTrack" unique_id=1755475251]
+position = Vector2(56, 9.999998)
+shape = SubResource("RectangleShape2D_64xwp")
+
+[node name="PushLaserPointer2" parent="." unique_id=1682883190 instance=ExtResource("5_dcua3")]
+position = Vector2(99, -193)
 color = 2
 
-[node name="LaserPointer2" parent="." unique_id=1659032147 instance=ExtResource("4_rhm0o")]
-position = Vector2(19, -193)
+[node name="PushTrack2" parent="." unique_id=124477691 node_paths=PackedStringArray("start_shape", "end_shape", "left_shape", "right_shape") instance=ExtResource("6_4wpen")]
+position = Vector2(99, -183)
+rotation = -1.5707964
+start_shape = NodePath("Start")
+end_shape = NodePath("End")
+left_shape = NodePath("Left")
+right_shape = NodePath("Right")
+
+[node name="Start" type="CollisionShape2D" parent="PushTrack2" unique_id=1305571108]
+position = Vector2(0, 4.3711387e-07)
+shape = SubResource("RectangleShape2D_l344i")
+
+[node name="End" type="CollisionShape2D" parent="PushTrack2" unique_id=143245919]
+position = Vector2(112, 1.5258789e-05)
+shape = SubResource("RectangleShape2D_gjbwa")
+
+[node name="Left" type="CollisionShape2D" parent="PushTrack2" unique_id=1460962375]
+position = Vector2(56, -10)
+shape = SubResource("RectangleShape2D_m50m4")
+
+[node name="Right" type="CollisionShape2D" parent="PushTrack2" unique_id=594765452]
+position = Vector2(56, 10)
+shape = SubResource("RectangleShape2D_64xwp")
+
+[node name="LaserPointer" parent="." unique_id=631826725 instance=ExtResource("4_rhm0o")]
+position = Vector2(265, -414)
+rotation = 1.5707964
 color = 4
 
 [node name="SensorExit" parent="." unique_id=611996678 node_paths=PackedStringArray("detector") instance=ExtResource("5_l8fa7")]
 position = Vector2(153, -110)
-detector = NodePath("../LightDetector2")
+detector = NodePath("../LightDetector3")
 next_scene = "uid://ynuasmapjjed"
 
 [node name="Reflector" parent="." unique_id=271614537 instance=ExtResource("6_hmsk3")]
-position = Vector2(265, -193.00003)
+position = Vector2(189, -202.99997)
 rotation = -3.926991
 
 [node name="Box" parent="." unique_id=1407811611 instance=ExtResource("7_fwtw3")]
@@ -79,3 +153,10 @@ position = Vector2(151, -317)
 [node name="UI" type="CanvasLayer" parent="." unique_id=2016238181]
 
 [node name="Pause" parent="UI" unique_id=1620212949 instance=ExtResource("8_a1l3h")]
+
+[node name="Splitter" parent="." unique_id=586231917 instance=ExtResource("10_n2ynk")]
+position = Vector2(153, -199)
+rotation = -4.712389
+
+[node name="AddGate" parent="." unique_id=1026326171 instance=ExtResource("13_4wpen")]
+position = Vector2(188, -286)
