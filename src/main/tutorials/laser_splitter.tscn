@@ -8,7 +8,6 @@
 [ext_resource type="PackedScene" uid="uid://cew4nao57k8e8" path="res://objects/push_track.tscn" id="6_fvssd"]
 [ext_resource type="PackedScene" uid="uid://b4di2dhj7i3b5" path="res://exits/sensor_exit.tscn" id="7_b7fdq"]
 [ext_resource type="PackedScene" uid="uid://cg2t7kagpoyf7" path="res://objects/reflector.tscn" id="8_dfdx8"]
-[ext_resource type="PackedScene" uid="uid://duyb41uue2v4v" path="res://objects/box.tscn" id="9_b4lr6"]
 [ext_resource type="PackedScene" uid="uid://c8j8pqwgkehpc" path="res://ui/pause/pause.tscn" id="10_d64y8"]
 [ext_resource type="PackedScene" uid="uid://kki2ay2xbips" path="res://objects/splitter.tscn" id="11_laglk"]
 [ext_resource type="PackedScene" uid="uid://cwhagnkmmim12" path="res://gates/add_gate.tscn" id="12_g1w8n"]
@@ -62,7 +61,7 @@ rotation = -7.853982
 shape = SubResource("WorldBoundaryShape2D_moqhw")
 
 [node name="Player" parent="." unique_id=733170964 instance=ExtResource("3_is2cu")]
-position = Vector2(77, -210)
+position = Vector2(85, -195)
 
 [node name="LightDetector" parent="." unique_id=278080663 instance=ExtResource("4_37s2f")]
 position = Vector2(181, -308)
@@ -111,9 +110,6 @@ next_scene = "uid://4hvcqh7k6ryp"
 [node name="Reflector" parent="." unique_id=271614537 instance=ExtResource("8_dfdx8")]
 position = Vector2(238, -310)
 rotation = -2.3561945
-
-[node name="Box" parent="." unique_id=1407811611 instance=ExtResource("9_b4lr6")]
-position = Vector2(308, -262)
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1593517457]
 
