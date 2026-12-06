@@ -20,6 +20,9 @@ var detected: bool = false
 
 
 func _ready() -> void:
+	if not interact_ui:
+		print("Missing interact UI in add gate!")
+	
 	$ExpectedColor.color = expected_color
 	$ExpectedColor.update_color()
 	

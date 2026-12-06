@@ -6,6 +6,11 @@ extends Gate
 @export var interact_ui: Interact = null
 
 
+func _ready() -> void:
+	if not interact_ui:
+		print("Missing interact UI in add gate!")
+
+
 func get_output() -> LaserColor.LASER_COLOR:
 	var res: ColorModel.RGB = ColorModel.RGB.NONE
 	
