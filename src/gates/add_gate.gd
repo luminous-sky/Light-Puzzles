@@ -34,3 +34,11 @@ func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> voi
 	
 	if interact_ui:
 		interact_ui.set_current_node(self)
+
+
+func _on_mouse_entered() -> void:
+	$SelectSprite.visible = true
+
+
+func _on_mouse_exited() -> void:
+	$SelectSprite.visible = false
