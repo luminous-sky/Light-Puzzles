@@ -5,10 +5,10 @@
 [ext_resource type="PackedScene" uid="uid://c452n4sularn0" path="res://laser/laser_color.tscn" id="4_q706q"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_4b0ri"]
-size = Vector2(16, 16)
+size = Vector2(24, 8)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_agid5"]
-size = Vector2(16, 15)
+size = Vector2(24, 8)
 
 [node name="Splitter" type="RigidBody2D" unique_id=586231917]
 z_index = 2
@@ -18,12 +18,11 @@ script = ExtResource("1_4b0ri")
 texture = SubResource("PlaceholderTexture2D_4b0ri")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=919120322]
-position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_agid5")
 
 [node name="Output" type="RigidBody2D" parent="." unique_id=1876686539]
 visible = false
-position = Vector2(0, -8)
+position = Vector2(0, -4)
 script = ExtResource("3_vdqnp")
 metadata/_custom_type_script = "uid://xwupwhmn0lqn"
 

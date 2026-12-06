@@ -2,7 +2,9 @@ class_name Splitter
 extends RigidBody2D
 
 ## How many lasers will be output from this splitter.
-@export_range(2, 0, 1, "or_greater") var output_amount: int = 2
+@export_range(2, 3, 1) var output_amount: int = 2
+
+const LASER_SPACING: float = 10.0
 
 var lasers: Array[LaserPointer] = []
 var outputs: Array[LaserPointer] = []
@@ -13,15 +15,17 @@ var lengths: Dictionary[LaserPointer, float] = {}
 
 
 func _ready() -> void:
-	var middle_offset = 4 * (output_amount-1)
+	var middle_offset = (LASER_SPACING / 2) * (output_amount-1)
 	
 	for i in range(output_amount):
 		var output_laser = output.duplicate()
 		
-		output_laser.position.x = 8*i - middle_offset
+		output_laser.position.x = LASER_SPACING*i - middle_offset
 		
 		add_child(output_laser)
 		outputs.append(output_laser)
+	
+	output.queue_free()
 
 
 ## Adjusts the output lasers based on what colors currently interact with the splitter.
