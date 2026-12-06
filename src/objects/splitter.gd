@@ -45,6 +45,7 @@ func update_laser(laser: LaserPointer, new_len: float) -> Array[Object]:
 	
 	var max_len = lengths.values().max()
 	for i in range(output_amount):
+		outputs[i].enabled = true
 		outputs[i].visible = true
 		outputs[i].update_raycast_length(max_len)
 		
@@ -74,4 +75,5 @@ func remove_laser(laser: LaserPointer) -> void:
 		update_laser(null, 0.0)
 	else:
 		for i in range(output_amount):
+			outputs[i].enabled = false
 			outputs[i].visible = false
