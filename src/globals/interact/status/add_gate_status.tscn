@@ -1,9 +1,9 @@
-[gd_scene format=3 uid="uid://by1onvoqlcnov"]
+[gd_scene format=3 uid="uid://8s8s12y35nqt"]
 
-[ext_resource type="PackedScene" uid="uid://400l05dlj8wv" path="res://globals/interact/color_wheel.tscn" id="1_bw2s8"]
-[ext_resource type="Script" uid="uid://yy1fm8cnrxt7" path="res://globals/interact/detector_status.gd" id="1_rux8b"]
+[ext_resource type="Script" uid="uid://by8ywjl85u37w" path="res://globals/interact/status/add_gate_status.gd" id="1_cf2ra"]
+[ext_resource type="PackedScene" uid="uid://400l05dlj8wv" path="res://globals/interact/color_wheel.tscn" id="2_lj6uk"]
 
-[node name="DetectorStatus" type="Control" unique_id=1634054834]
+[node name="AddGateStatus" type="Control" unique_id=1634054834]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,7 +12,7 @@ offset_right = -440.0
 offset_bottom = -343.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_rux8b")
+script = ExtResource("1_cf2ra")
 
 [node name="PlaceholderBackground" type="ColorRect" parent="." unique_id=811014851]
 visible = false
@@ -31,30 +31,17 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Current" type="VFlowContainer" parent="HBoxContainer" unique_id=1848151906]
+[node name="Addition" type="VFlowContainer" parent="HBoxContainer" unique_id=1848151906]
 layout_mode = 2
 size_flags_horizontal = 6
 
-[node name="Label" type="Label" parent="HBoxContainer/Current" unique_id=818502033]
+[node name="Label" type="Label" parent="HBoxContainer/Addition" unique_id=818502033]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "Current"
+text = "Colors"
 horizontal_alignment = 1
 
-[node name="ColorWheel" parent="HBoxContainer/Current" unique_id=1319782535 instance=ExtResource("1_bw2s8")]
-layout_mode = 2
-
-[node name="Expected" type="VFlowContainer" parent="HBoxContainer" unique_id=85489760]
-layout_mode = 2
-size_flags_horizontal = 6
-
-[node name="Label" type="Label" parent="HBoxContainer/Expected" unique_id=30923679]
-layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "Expected"
-horizontal_alignment = 1
-
-[node name="ColorWheel" parent="HBoxContainer/Expected" unique_id=778417737 instance=ExtResource("1_bw2s8")]
+[node name="ColorWheel" parent="HBoxContainer/Addition" unique_id=1319782535 instance=ExtResource("2_lj6uk")]
 layout_mode = 2
 
 [node name="Label2" type="Label" parent="." unique_id=1309241616]

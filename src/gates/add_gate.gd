@@ -2,6 +2,10 @@ class_name AddGate
 extends Gate
 
 
+## The interact UI to use to display information about the add gate.
+@export var interact_ui: Interact = null
+
+
 func get_output() -> LaserColor.LASER_COLOR:
 	var res: ColorModel.RGB = ColorModel.RGB.NONE
 	
@@ -17,3 +21,11 @@ func get_output() -> LaserColor.LASER_COLOR:
 		return LaserColor.LASER_COLOR.NONE
 	
 	return res as LaserColor.LASER_COLOR
+
+
+func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
+	if not event.is_action_pressed("interact"):
+		return
+	
+	if interact_ui:
+		interact_ui.set_current_node(self)

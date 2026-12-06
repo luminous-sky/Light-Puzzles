@@ -47,10 +47,16 @@ func _clear_variables(hide_ui: bool = true) -> void:
 
 func _display() -> void:
 	var node: Node2D = null
+	
 	if detector:
 		title.text = "Light Detector"
 		current_status = $Background/State/StatusDetector
 		node = detector
+	
+	if add_gate:
+		title.text = "Add Gate"
+		current_status = $Background/State/AddGateStatus
+		node = add_gate
 	
 	if not current_status or not node:
 		return

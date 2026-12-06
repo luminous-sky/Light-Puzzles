@@ -126,6 +126,7 @@ mouse_filter = 2
 position = Vector2(136, -300)
 rotation = 1.5707964
 
-[node name="AddGate" parent="." unique_id=517063466 instance=ExtResource("12_g1w8n")]
+[node name="AddGate" parent="." unique_id=517063466 node_paths=PackedStringArray("interact_ui") instance=ExtResource("12_g1w8n")]
 position = Vector2(237, -294)
 rotation = 1.5707964
+interact_ui = NodePath("../UI/Interact")

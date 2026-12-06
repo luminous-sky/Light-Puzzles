@@ -9,6 +9,7 @@ size = Vector2(12, 12)
 
 [node name="AddGate" type="RigidBody2D" unique_id=278080663]
 z_index = 2
+input_pickable = true
 contact_monitor = true
 max_contacts_reported = 8
 script = ExtResource("1_w7fcb")
@@ -26,3 +27,5 @@ position = Vector2(8, 0)
 [node name="RayCast" type="RayCast2D" parent="." unique_id=1699795141]
 position = Vector2(8, 0)
 target_position = Vector2(16, 0)
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]

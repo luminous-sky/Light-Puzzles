@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://bm2o37xuoeew"]
 
 [ext_resource type="Script" uid="uid://d2xql6sxhg3mg" path="res://globals/interact/interact.gd" id="1_kpjjj"]
-[ext_resource type="PackedScene" uid="uid://by1onvoqlcnov" path="res://globals/interact/detector_status.tscn" id="2_1jo4a"]
+[ext_resource type="PackedScene" uid="uid://by1onvoqlcnov" path="res://globals/interact/status/detector_status.tscn" id="2_1jo4a"]
+[ext_resource type="PackedScene" uid="uid://8s8s12y35nqt" path="res://globals/interact/status/add_gate_status.tscn" id="3_dlg2d"]
 
 [node name="Interact" type="Control" unique_id=1971877446]
 layout_mode = 3
@@ -43,6 +44,14 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="StatusDetector" parent="Background/State" unique_id=1634054834 instance=ExtResource("2_1jo4a")]
+visible = false
+layout_mode = 1
+offset_top = -8.0
+offset_right = 0.0
+offset_bottom = -8.0
+
+[node name="AddGateStatus" parent="Background/State" unique_id=385512750 instance=ExtResource("3_dlg2d")]
+visible = false
 layout_mode = 1
 offset_top = -8.0
 offset_right = 0.0
