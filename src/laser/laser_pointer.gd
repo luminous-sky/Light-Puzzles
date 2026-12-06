@@ -33,6 +33,11 @@ func _ready() -> void:
 	
 	$LaserColor.color = color
 	$LaserColor.update_color()
+	
+	# Avoid colliding with the parent as necessary
+	var parent_node = get_parent()
+	if parent_node is RigidBody2D:
+		$RayCast.add_exception(parent_node)
 
 
 func _physics_process(_delta: float) -> void:

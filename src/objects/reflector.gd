@@ -1,9 +1,13 @@
 class_name Reflector
 extends RigidBody2D
 
+## Rounds the angle of reflections to the nearest 5 degrees.
+@export var round_reflections: bool = true
+
+
 var lasers: Dictionary[LaserPointer, LaserPointer] = {}
 
-@onready var reflection: Node = $Reflection
+@onready var reflection: LaserPointer = $Reflection
 
 
 ## Adjusts the reflected laser's position based on the initial collision point and normal.
@@ -37,6 +41,10 @@ func update_laser(laser: LaserPointer, col_pt: Vector2, new_len: float) -> Objec
 	
 	data.look_at(target_ray)
 	data.rotation += (PI / 2)
+	
+	# Rounding
+	if round_reflections:
+		data.rotation_degrees = round(data.rotation_degrees / 5) * 5
 	
 	data.color = laser.color
 	sprite.color = laser.color
