@@ -55,6 +55,18 @@ func update_laser_color() -> void:
 	$LaserColor.update_color()
 
 
+## Cleans up this laser pointer for deletion.
+func clean_up() -> void:
+	if current_gate:
+		current_gate.remove_laser(self)
+	
+	if current_reflector:
+		current_reflector.remove_laser(self)
+	
+	if current_splitter:
+		current_splitter.remove_laser(self)
+
+
 ## Updates the laser's length based to either max_length or to the RayCast2D's target.
 ## Returns the new laser length.
 func _update_length() -> float:

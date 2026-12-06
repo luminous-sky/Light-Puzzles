@@ -62,6 +62,7 @@ func remove_laser(laser: LaserPointer) -> void:
 	
 	var data: LaserPointer = lasers[laser]
 	data.enabled = false
+	data.clean_up()
 	
 	data.queue_free()
 	lasers.erase(laser)
