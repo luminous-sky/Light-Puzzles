@@ -17,7 +17,7 @@ layout_mode = 0
 offset_left = 16.0
 offset_top = 16.0
 offset_right = 216.0
-offset_bottom = 156.0
+offset_bottom = 196.0
 color = Color(0.73319995, 0.8986399, 0.94, 1)
 
 [node name="Title" type="Label" parent="Background" unique_id=849131691]
@@ -35,13 +35,12 @@ horizontal_alignment = 1
 [node name="State" type="Control" parent="Background" unique_id=2004146071]
 z_index = 1
 layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -89.0
+offset_top = 49.0
 grow_horizontal = 2
-grow_vertical = 0
+grow_vertical = 2
 
 [node name="StatusDetector" parent="Background/State" unique_id=1634054834 instance=ExtResource("2_1jo4a")]
 layout_mode = 1
