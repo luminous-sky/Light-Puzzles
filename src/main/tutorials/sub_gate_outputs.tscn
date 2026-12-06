@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://clr3mdwjbe17g" path="res://gates/subtract_gate.tscn" id="7_a8uib"]
 [ext_resource type="PackedScene" uid="uid://cg2t7kagpoyf7" path="res://objects/reflector.tscn" id="8_mahmq"]
 [ext_resource type="PackedScene" uid="uid://c8j8pqwgkehpc" path="res://ui/pause/pause.tscn" id="9_e5fa2"]
+[ext_resource type="PackedScene" uid="uid://bm2o37xuoeew" path="res://globals/interact/interact.tscn" id="10_hig84"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_c651c"]
 texture = ExtResource("1_a8uib")
@@ -56,27 +57,31 @@ position = Vector2(126, -297)
 [node name="Box2" parent="." unique_id=208707769 instance=ExtResource("3_t18f6")]
 position = Vector2(415, -297)
 
-[node name="LightDetector" parent="." unique_id=278080663 instance=ExtResource("4_hig84")]
+[node name="LightDetector" parent="." unique_id=278080663 node_paths=PackedStringArray("interact_ui") instance=ExtResource("4_hig84")]
 position = Vector2(169, -157)
 rotation = 1.5707964
 expected_color = 3
 output_color = 1
+interact_ui = NodePath("../UI/Interact")
 
-[node name="LightDetector3" parent="." unique_id=217808836 instance=ExtResource("4_hig84")]
+[node name="LightDetector3" parent="." unique_id=217808836 node_paths=PackedStringArray("interact_ui") instance=ExtResource("4_hig84")]
 position = Vector2(313, -157)
 rotation = 1.5707964
 expected_color = 6
 output_color = 2
+interact_ui = NodePath("../UI/Interact")
 
-[node name="LightDetector4" parent="." unique_id=1160951279 instance=ExtResource("4_hig84")]
+[node name="LightDetector4" parent="." unique_id=1160951279 node_paths=PackedStringArray("interact_ui") instance=ExtResource("4_hig84")]
 position = Vector2(457, -157)
 rotation = 1.5707964
 expected_color = 5
 output_color = 4
+interact_ui = NodePath("../UI/Interact")
 
-[node name="LightDetector2" parent="." unique_id=800115648 instance=ExtResource("4_hig84")]
+[node name="LightDetector2" parent="." unique_id=800115648 node_paths=PackedStringArray("interact_ui") instance=ExtResource("4_hig84")]
 position = Vector2(505, -113)
 show_output = false
+interact_ui = NodePath("../UI/Interact")
 
 [node name="SensorExit" parent="." unique_id=611996678 node_paths=PackedStringArray("detector") instance=ExtResource("5_b03es")]
 position = Vector2(559, -136)
@@ -137,5 +142,7 @@ position = Vector2(458, -95)
 rotation = -0.7853982
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=192410954]
+
+[node name="Interact" parent="UI" unique_id=1971877446 instance=ExtResource("10_hig84")]
 
 [node name="Pause" parent="UI" unique_id=1620212949 instance=ExtResource("9_e5fa2")]

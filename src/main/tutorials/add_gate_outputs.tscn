@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://cwhagnkmmim12" path="res://gates/add_gate.tscn" id="7_ubhme"]
 [ext_resource type="PackedScene" uid="uid://cg2t7kagpoyf7" path="res://objects/reflector.tscn" id="8_pnopb"]
 [ext_resource type="PackedScene" uid="uid://c8j8pqwgkehpc" path="res://ui/pause/pause.tscn" id="9_txm1e"]
+[ext_resource type="PackedScene" uid="uid://bm2o37xuoeew" path="res://globals/interact/interact.tscn" id="10_mlp0t"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_c651c"]
 texture = ExtResource("1_hainp")
@@ -56,29 +57,33 @@ position = Vector2(126, -297)
 [node name="Box2" parent="." unique_id=208707769 instance=ExtResource("3_txm1e")]
 position = Vector2(501, -297)
 
-[node name="LightDetector" parent="." unique_id=278080663 instance=ExtResource("4_o1fvu")]
+[node name="LightDetector" parent="." unique_id=278080663 node_paths=PackedStringArray("interact_ui") instance=ExtResource("4_o1fvu")]
 position = Vector2(169, -157)
 rotation = 1.5707964
 expected_color = 3
 output_color = 1
+interact_ui = NodePath("../UI/Interact")
 
-[node name="LightDetector3" parent="." unique_id=217808836 instance=ExtResource("4_o1fvu")]
+[node name="LightDetector3" parent="." unique_id=217808836 node_paths=PackedStringArray("interact_ui") instance=ExtResource("4_o1fvu")]
 position = Vector2(313, -157)
 rotation = 1.5707964
 expected_color = 6
 output_color = 2
+interact_ui = NodePath("../UI/Interact")
 
-[node name="LightDetector4" parent="." unique_id=1160951279 instance=ExtResource("4_o1fvu")]
+[node name="LightDetector4" parent="." unique_id=1160951279 node_paths=PackedStringArray("interact_ui") instance=ExtResource("4_o1fvu")]
 position = Vector2(457, -157)
 rotation = 1.5707964
 expected_color = 5
 output_color = 4
+interact_ui = NodePath("../UI/Interact")
 
-[node name="LightDetector2" parent="." unique_id=800115648 instance=ExtResource("4_o1fvu")]
+[node name="LightDetector2" parent="." unique_id=800115648 node_paths=PackedStringArray("interact_ui") instance=ExtResource("4_o1fvu")]
 position = Vector2(497, -113)
 show_output = false
 expected_color = 7
 output_color = 7
+interact_ui = NodePath("../UI/Interact")
 
 [node name="SensorExit" parent="." unique_id=611996678 node_paths=PackedStringArray("detector") instance=ExtResource("6_6tty4")]
 position = Vector2(559, -136)
@@ -96,9 +101,10 @@ position = Vector2(233, -297)
 rotation = -3.1415925
 color = 2
 
-[node name="AddGate" parent="Yellow" unique_id=1517233967 instance=ExtResource("7_ubhme")]
+[node name="AddGate" parent="Yellow" unique_id=1517233967 node_paths=PackedStringArray("interact_ui") instance=ExtResource("7_ubhme")]
 position = Vector2(169, -297)
 rotation = 1.5707964
+interact_ui = NodePath("../../UI/Interact")
 
 [node name="Cyan" type="Node" parent="." unique_id=1062565877]
 
@@ -111,9 +117,10 @@ position = Vector2(377, -297)
 rotation = -3.1415925
 color = 4
 
-[node name="AddGate" parent="Cyan" unique_id=128416387 instance=ExtResource("7_ubhme")]
+[node name="AddGate" parent="Cyan" unique_id=128416387 node_paths=PackedStringArray("interact_ui") instance=ExtResource("7_ubhme")]
 position = Vector2(313, -297)
 rotation = 1.5707964
+interact_ui = NodePath("../../UI/Interact")
 
 [node name="Magenta" type="Node" parent="." unique_id=630998057]
 
@@ -126,9 +133,10 @@ position = Vector2(545, -297)
 rotation = -3.1415925
 color = 1
 
-[node name="AddGate" parent="Magenta" unique_id=965011669 instance=ExtResource("7_ubhme")]
+[node name="AddGate" parent="Magenta" unique_id=965011669 node_paths=PackedStringArray("interact_ui") instance=ExtResource("7_ubhme")]
 position = Vector2(457, -297)
 rotation = 1.5707964
+interact_ui = NodePath("../../UI/Interact")
 
 [node name="Reflector" parent="." unique_id=271614537 instance=ExtResource("8_pnopb")]
 position = Vector2(167, -109.000015)
@@ -142,9 +150,12 @@ rotation = 0.7853982
 position = Vector2(458, -95)
 rotation = -0.7853982
 
-[node name="AddGate" parent="." unique_id=266465458 instance=ExtResource("7_ubhme")]
+[node name="AddGate" parent="." unique_id=266465458 node_paths=PackedStringArray("interact_ui") instance=ExtResource("7_ubhme")]
 position = Vector2(457, -113)
+interact_ui = NodePath("../UI/Interact")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1438203649]
+
+[node name="Interact" parent="UI" unique_id=1971877446 instance=ExtResource("10_mlp0t")]
 
 [node name="Pause" parent="UI" unique_id=1620212949 instance=ExtResource("9_txm1e")]

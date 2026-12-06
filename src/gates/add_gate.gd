@@ -9,6 +9,8 @@ extends Gate
 func _ready() -> void:
 	if not interact_ui:
 		print("Missing interact UI in add gate!")
+	
+	super._ready()
 
 
 func get_output() -> LaserColor.LASER_COLOR:

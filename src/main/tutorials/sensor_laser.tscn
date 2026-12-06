@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://c61dqmjejmjks" path="res://laser/laser_pointer.tscn" id="5_qcljr"]
 [ext_resource type="PackedScene" uid="uid://b4di2dhj7i3b5" path="res://exits/sensor_exit.tscn" id="6_k78an"]
 [ext_resource type="PackedScene" uid="uid://c8j8pqwgkehpc" path="res://ui/pause/pause.tscn" id="7_kkaay"]
+[ext_resource type="PackedScene" uid="uid://bm2o37xuoeew" path="res://globals/interact/interact.tscn" id="8_rqovd"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_c651c"]
 texture = ExtResource("1_wvabs")
@@ -51,16 +52,18 @@ position = Vector2(77, -210)
 [node name="Box" parent="." unique_id=1407811611 instance=ExtResource("3_5y8yy")]
 position = Vector2(204, -300)
 
-[node name="LightDetector" parent="." unique_id=278080663 instance=ExtResource("4_rqovd")]
+[node name="LightDetector" parent="." unique_id=278080663 node_paths=PackedStringArray("interact_ui") instance=ExtResource("4_rqovd")]
 position = Vector2(312, -297)
 rotation = -1.5707964
 expected_color = 1
 output_color = 3
+interact_ui = NodePath("../UI/Interact")
 
-[node name="LightDetector2" parent="." unique_id=800115648 instance=ExtResource("4_rqovd")]
+[node name="LightDetector2" parent="." unique_id=800115648 node_paths=PackedStringArray("interact_ui") instance=ExtResource("4_rqovd")]
 position = Vector2(312, -361)
 show_output = false
 expected_color = 3
+interact_ui = NodePath("../UI/Interact")
 
 [node name="LaserPointer" parent="." unique_id=829949379 instance=ExtResource("5_qcljr")]
 position = Vector2(81, -297)
@@ -72,5 +75,7 @@ detector = NodePath("../LightDetector2")
 next_scene = "uid://br67iir5a2hde"
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=101877240]
+
+[node name="Interact" parent="UI" unique_id=1971877446 instance=ExtResource("8_rqovd")]
 
 [node name="Pause" parent="UI" unique_id=1620212949 instance=ExtResource("7_kkaay")]
