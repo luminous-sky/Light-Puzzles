@@ -35,6 +35,8 @@ func fade_in(time: float = 1.0) -> void:
 
 
 func transition_scene(next_scene: String, time: float = 1.0) -> void:
+	Dialogue.stop_dialogue()
+	
 	fade_scene = next_scene
 	fade_time = time
 	

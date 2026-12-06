@@ -1,0 +1,9 @@
+Hello! Welcome to Light Puzzles!
+
+In this game, you'll need to complete a series of puzzles involving lasers and colors, specifically light color addition.
+
+Use WASD/Arrow Keys to move around.
+
+You can also click on this dialogue box to skip over this text. Clicking again when the text is finished will also skip to what I have to say next.
+
+At the end of this room, there is a yellow exit. Move over it to head to the next room!

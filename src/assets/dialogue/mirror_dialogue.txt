@@ -1,0 +1,3 @@
+Mirrors or reflectors are a pretty simple mechanic since, as implied by their name, they reflect a laser into a new direction.
+
+Mirrors are often used to create different paths for lasers in later levels.

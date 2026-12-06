@@ -1,0 +1,12 @@
+So far, the puzzles have probably been pretty simple to solve.
+
+In this room is the first color gate...
+The add gate!
+
+When at least two different colors are combined together, they can produce another color like cyan or magenta!
+
+Right now, red, green, and blue light are being combined into white light. Clicking on the add gate shows this with a color wheel showing how the colors combine.
+
+The color wheel is like a venn diagram where the most overlapped region is the output laser color, in this case white light.
+
+In this case, the detector wants yellow light which is made by combining red and green. Try to solve this room based on what you've learned!

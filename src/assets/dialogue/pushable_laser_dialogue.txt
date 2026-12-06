@@ -1,0 +1,1 @@
+Like boxes, objects which have a black line under them can also be pushed along the line.

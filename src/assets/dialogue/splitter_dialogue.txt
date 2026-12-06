@@ -1,0 +1,3 @@
+Like with mirrors, laser splitters are decently straightforward as they split one laser into two lasers.
+
+Laser splitters are often used with mirrors to combine a laser with separate lasers.

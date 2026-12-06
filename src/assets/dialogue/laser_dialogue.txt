@@ -1,0 +1,9 @@
+On the left, you can see the first mechanic...
+
+The laser pointer! In this case, it has a red laser.
+
+On the right, there is a detector which checks for red light.
+
+In some levels, an exit isn't available until the last detector gets the correct light color. Here, simply pushing the box out of the way will solve the puzzle.
+
+Later on, puzzles will get more difficult and may take multiple attempts to figure out, but you can always take a break by clicking the pause button in the top right.

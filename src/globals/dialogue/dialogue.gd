@@ -30,6 +30,18 @@ func play_dialogue(filename: StringName) -> void:
 	dialogue.visible = true
 	play_next_line()
 
+## Stops the currently playing dialogue.
+func stop_dialogue() -> void:
+	if not lines:
+		return
+	
+	lines = []
+	visible_tween.kill()
+	visible_tween = null
+	tween_length = 0.0
+	
+	dialogue.visible = false
+
 
 ## Plays the dialogue's next line.
 ## Returns whether the dialogue finished.
