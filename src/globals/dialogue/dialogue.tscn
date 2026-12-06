@@ -34,6 +34,7 @@ theme_override_constants/margin_bottom = 12
 
 [node name="Background" type="ColorRect" parent="Dialogue/Margins" unique_id=1749492282]
 layout_mode = 2
+mouse_filter = 2
 color = Color(0.73319995, 0.8986399, 0.94, 1)
 
 [node name="Text" type="Label" parent="Dialogue/Margins/Background" unique_id=1254143288]
@@ -53,3 +54,4 @@ text = "Placeholder text"
 autowrap_mode = 2
 
 [connection signal="timeout" from="AutoplayTimer" to="." method="_on_autoplay_timer_timeout"]
+[connection signal="gui_input" from="Dialogue" to="." method="_on_dialogue_gui_input"]

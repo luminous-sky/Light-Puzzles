@@ -8,6 +8,8 @@ const SECONDS_PER_CHAR: float = 0.08
 
 
 var lines: Array[String] = []
+var visible_tween: Tween = null
+var tween_length: float = 0.0
 
 
 func _ready() -> void:
@@ -40,8 +42,10 @@ func play_next_line() -> bool:
 	text.text = line
 	text.visible_ratio = 0.0
 	
-	var visible_tween = text.create_tween()
-	visible_tween.tween_property(text, "visible_ratio", 1.0, SECONDS_PER_CHAR * len(line))
+	tween_length = SECONDS_PER_CHAR * len(line)
+	
+	visible_tween = text.create_tween()
+	visible_tween.tween_property(text, "visible_ratio", 1.0, tween_length)
 	visible_tween.tween_callback(_handle_autoplay_timer)
 	
 	return (len(lines) == 0)
@@ -56,3 +60,22 @@ func _on_autoplay_timer_timeout() -> void:
 		play_next_line()
 	else:
 		dialogue.visible = false
+
+
+func _on_dialogue_gui_input(event: InputEvent) -> void:
+	if not event.is_action_pressed("interact"):
+		return
+	
+	# Skip autoplay timer
+	if not autoplay_timer.is_stopped():
+		autoplay_timer.stop()
+		_on_autoplay_timer_timeout()
+		return
+	
+	# Skip dialogue tween
+	if visible_tween:
+		visible_tween.pause()
+		visible_tween.custom_step(tween_length+1.0)
+		visible_tween.kill()
+		
+		_handle_autoplay_timer()
