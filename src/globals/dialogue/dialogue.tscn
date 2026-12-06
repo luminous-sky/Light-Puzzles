@@ -5,6 +5,10 @@
 [node name="CanvasLayer" type="CanvasLayer" unique_id=1266573549]
 script = ExtResource("1_vusla")
 
+[node name="AutoplayTimer" type="Timer" parent="." unique_id=1781480390]
+wait_time = 3.0
+one_shot = true
+
 [node name="Dialogue" type="Control" parent="." unique_id=2000731838]
 layout_mode = 3
 anchors_preset = 15
@@ -47,3 +51,5 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 20
 text = "Placeholder text"
 autowrap_mode = 2
+
+[connection signal="timeout" from="AutoplayTimer" to="." method="_on_autoplay_timer_timeout"]
