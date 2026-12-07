@@ -144,7 +144,7 @@ color = 4
 [node name="SensorExit" parent="." unique_id=611996678 node_paths=PackedStringArray("detector") instance=ExtResource("5_l8fa7")]
 position = Vector2(153, -110)
 detector = NodePath("../LightDetector3")
-next_scene = "uid://ynuasmapjjed"
+next_scene = "uid://cpa3yo1vyn8n4"
 
 [node name="Reflector" parent="." unique_id=271614537 instance=ExtResource("6_hmsk3")]
 position = Vector2(189, -202.99997)
