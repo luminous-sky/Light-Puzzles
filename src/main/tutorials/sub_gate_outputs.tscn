@@ -87,10 +87,11 @@ interact_ui = NodePath("../UI/Interact")
 [node name="SensorExit" parent="." unique_id=611996678 node_paths=PackedStringArray("detector") instance=ExtResource("5_b03es")]
 position = Vector2(559, -136)
 detector = NodePath("../LightDetector2")
-next_scene = "uid://wywpidv415sv"
+next_scene = "uid://b1kt4jhpid60j"
 
-[node name="SubtractGate" parent="." unique_id=140403575 instance=ExtResource("7_a8uib")]
+[node name="SubtractGate" parent="." unique_id=140403575 node_paths=PackedStringArray("interact_ui") instance=ExtResource("7_a8uib")]
 position = Vector2(457, -113)
+interact_ui = NodePath("../UI/Interact")
 
 [node name="Yellow" type="Node" parent="." unique_id=229372578]
 
@@ -102,9 +103,10 @@ rotation = 1.5707964
 position = Vector2(81, -297)
 color = 4
 
-[node name="SubtractGate" parent="Yellow" unique_id=1657214307 instance=ExtResource("7_a8uib")]
+[node name="SubtractGate" parent="Yellow" unique_id=1657214307 node_paths=PackedStringArray("interact_ui") instance=ExtResource("7_a8uib")]
 position = Vector2(169, -297)
 rotation = 1.5707964
+interact_ui = NodePath("../../UI/Interact")
 
 [node name="Cyan" type="Node" parent="." unique_id=1062565877]
 
@@ -112,9 +114,10 @@ rotation = 1.5707964
 position = Vector2(249, -297)
 color = 1
 
-[node name="SubtractGate" parent="Cyan" unique_id=802044837 instance=ExtResource("7_a8uib")]
+[node name="SubtractGate" parent="Cyan" unique_id=802044837 node_paths=PackedStringArray("interact_ui") instance=ExtResource("7_a8uib")]
 position = Vector2(313, -297)
 rotation = 1.5707964
+interact_ui = NodePath("../../UI/Interact")
 
 [node name="Magenta" type="Node" parent="." unique_id=630998057]
 
@@ -126,9 +129,10 @@ rotation = 1.5707964
 position = Vector2(369, -297)
 color = 2
 
-[node name="SubtractGate" parent="Magenta" unique_id=1862517361 instance=ExtResource("7_a8uib")]
+[node name="SubtractGate" parent="Magenta" unique_id=1862517361 node_paths=PackedStringArray("interact_ui") instance=ExtResource("7_a8uib")]
 position = Vector2(457, -297)
 rotation = 1.5707964
+interact_ui = NodePath("../../UI/Interact")
 
 [node name="Reflector" parent="." unique_id=271614537 instance=ExtResource("8_mahmq")]
 position = Vector2(167, -109.000015)
