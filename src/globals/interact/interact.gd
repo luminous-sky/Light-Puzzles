@@ -78,3 +78,14 @@ func _display() -> void:
 	current_status.initialize_status(node)
 	current_status.visible = true
 	visible = true
+
+
+func _hide() -> void:
+	_clear_variables(true)
+
+
+func _on_gui_input(event: InputEvent) -> void:
+	if not event.is_action_pressed("interact"):
+		return
+	
+	_hide()
