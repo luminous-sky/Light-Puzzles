@@ -66,6 +66,10 @@ interact={
 ]
 }
 
+[layer_names]
+
+2d_physics/layer_5="Player-Specific"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

@@ -23,6 +23,7 @@ shape = SubResource("RectangleShape2D_agid5")
 visible = false
 position = Vector2(0, -3)
 script = ExtResource("3_7kfqs")
+enabled = false
 metadata/_custom_type_script = "uid://xwupwhmn0lqn"
 
 [node name="LaserColor" parent="Reflection" unique_id=736237227 instance=ExtResource("3_7rxh1")]

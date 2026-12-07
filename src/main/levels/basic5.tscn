@@ -129,7 +129,7 @@ color = 1
 [node name="SensorExit" parent="." unique_id=611996678 node_paths=PackedStringArray("detector") instance=ExtResource("8_iy170")]
 position = Vector2(295, -110)
 detector = NodePath("../LightDetector")
-next_scene = "uid://wywpidv415sv"
+next_scene = "uid://c7oew3ddvychw"
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=2016238181]
 

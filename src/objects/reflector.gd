@@ -20,6 +20,7 @@ func update_laser(laser: LaserPointer, col_pt: Vector2, new_len: float) -> Objec
 	else:
 		data = reflection.duplicate()
 		data.visible = true
+		data.enabled = true
 		add_child(data)
 		
 		lasers[laser] = data
