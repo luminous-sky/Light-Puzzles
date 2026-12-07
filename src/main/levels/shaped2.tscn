@@ -1,0 +1,211 @@
+[gd_scene format=4 uid="uid://d4b5g1gv2qdwt"]
+
+[ext_resource type="Script" uid="uid://c6lmo57atdmhd" path="res://main/level.gd" id="1_cvx7v"]
+[ext_resource type="Texture2D" uid="uid://g5htibrxi441" path="res://assets/tile.png" id="2_a167k"]
+[ext_resource type="PackedScene" uid="uid://uvkhx2fvwgk2" path="res://player/player.tscn" id="3_3noa5"]
+[ext_resource type="PackedScene" uid="uid://bgkvgkc1p7n5e" path="res://laser/push_laser_pointer.tscn" id="4_0limo"]
+[ext_resource type="PackedScene" uid="uid://cew4nao57k8e8" path="res://objects/push_track.tscn" id="5_4djbm"]
+[ext_resource type="PackedScene" uid="uid://b4di2dhj7i3b5" path="res://exits/sensor_exit.tscn" id="7_kl7rv"]
+[ext_resource type="PackedScene" uid="uid://bm2o37xuoeew" path="res://globals/interact/interact.tscn" id="8_gs3xi"]
+[ext_resource type="PackedScene" uid="uid://c8j8pqwgkehpc" path="res://ui/pause/pause.tscn" id="9_fd4ii"]
+[ext_resource type="PackedScene" uid="uid://cwhagnkmmim12" path="res://gates/add_gate.tscn" id="11_n18vj"]
+[ext_resource type="PackedScene" uid="uid://clr3mdwjbe17g" path="res://gates/subtract_gate.tscn" id="12_ptic3"]
+[ext_resource type="PackedScene" uid="uid://ckpu047yggpet" path="res://detectors/light_detector.tscn" id="13_st1aw"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_c651c"]
+texture = ExtResource("2_a167k")
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_qwe4u"]
+sources/0 = SubResource("TileSetAtlasSource_c651c")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cvx7v"]
+size = Vector2(160, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x0xbm"]
+size = Vector2(224, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nbjbb"]
+size = Vector2(46, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a167k"]
+size = Vector2(36, 382.48868)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3noa5"]
+size = Vector2(36, 224.9487)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0limo"]
+size = Vector2(36, 382.48868)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4djbm"]
+size = Vector2(36, 225.17351)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l344i"]
+size = Vector2(8, 13.864164)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gjbwa"]
+size = Vector2(8, 13.416395)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m50m4"]
+size = Vector2(87.65572, 7.267296)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_64xwp"]
+size = Vector2(88.1035, 6.925415)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kl7rv"]
+size = Vector2(8, 13.864161)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gs3xi"]
+size = Vector2(8, 13.416395)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fd4ii"]
+size = Vector2(61.69546, 7.267296)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bar3u"]
+size = Vector2(61.68458, 6.925415)
+
+[node name="Shaped1" type="Node2D" unique_id=1650180587 node_paths=PackedStringArray("level_exit")]
+script = ExtResource("1_cvx7v")
+level_exit = NodePath("SensorExit")
+
+[node name="Background" type="TileMapLayer" parent="." unique_id=890614250]
+tile_map_data = PackedByteArray("AAAAAP//AAAAAAAAAAAAAP7/AAAAAAAAAAABAP3/AAAAAAAAAAABAPz/AAAAAAAAAAACAPv/AAAAAAAAAAACAPr/AAAAAAAAAAADAPn/AAAAAAAAAAADAPj/AAAAAAAAAAAEAPf/AAAAAAAAAAAEAPb/AAAAAAAAAAAFAPX/AAAAAAAAAAAFAPT/AAAAAAAAAAAGAPP/AAAAAAAAAAAGAPL/AAAAAAAAAAAHAPH/AAAAAAAAAAAHAPD/AAAAAAAAAAAIAO//AAAAAAAAAAAIAO7/AAAAAAAAAAAJAO3/AAAAAAAAAAAJAOz/AAAAAAAAAAALAOz/AAAAAAAAAAAMAOz/AAAAAAAAAAAKAOz/AAAAAAAAAAANAOz/AAAAAAAAAAAOAOz/AAAAAAAAAAAPAOz/AAAAAAAAAAAQAOz/AAAAAAAAAAABAP//AAAAAAAAAAACAP//AAAAAAAAAAADAP//AAAAAAAAAAAEAP//AAAAAAAAAAAFAP//AAAAAAAAAAAGAP//AAAAAAAAAAAHAP//AAAAAAAAAAAHAP7/AAAAAAAAAAAIAP3/AAAAAAAAAAAIAPz/AAAAAAAAAAAJAPv/AAAAAAAAAAAJAPr/AAAAAAAAAAAKAPn/AAAAAAAAAAAKAPj/AAAAAAAAAAALAPf/AAAAAAAAAAALAPb/AAAAAAAAAAAMAPX/AAAAAAAAAAAMAPT/AAAAAAAAAAANAPP/AAAAAAAAAAANAPL/AAAAAAAAAAAOAPL/AAAAAAAAAAAPAPL/AAAAAAAAAAAQAPL/AAAAAAAAAAARAOz/AAAAAAAAAAASAOz/AAAAAAAAAAATAOz/AAAAAAAAAAAUAOz/AAAAAAAAAAAVAOz/AAAAAAAAAAAWAOz/AAAAAAAAAAAYAP//AAAAAAAAAAAZAP//AAAAAAAAAAAaAP//AAAAAAAAAAAbAP//AAAAAAAAAAAcAP//AAAAAAAAAAAdAP//AAAAAAAAAAAeAP//AAAAAAAAAAAfAP//AAAAAAAAAAASAPL/AAAAAAAAAAASAPP/AAAAAAAAAAARAPL/AAAAAAAAAAATAPT/AAAAAAAAAAATAPX/AAAAAAAAAAAUAPb/AAAAAAAAAAAUAPf/AAAAAAAAAAAVAPj/AAAAAAAAAAAVAPn/AAAAAAAAAAAWAPr/AAAAAAAAAAAWAPv/AAAAAAAAAAAXAPz/AAAAAAAAAAAXAP3/AAAAAAAAAAAYAP7/AAAAAAAAAAAfAP7/AAAAAAAAAAAeAP3/AAAAAAAAAAAeAPz/AAAAAAAAAAAdAPv/AAAAAAAAAAAdAPr/AAAAAAAAAAAcAPn/AAAAAAAAAAAcAPj/AAAAAAAAAAAbAPf/AAAAAAAAAAAbAPb/AAAAAAAAAAAaAPX/AAAAAAAAAAAaAPT/AAAAAAAAAAAZAPP/AAAAAAAAAAAZAPL/AAAAAAAAAAAYAPH/AAAAAAAAAAAYAPD/AAAAAAAAAAAXAO//AAAAAAAAAAAXAO7/AAAAAAAAAAAWAO3/AAAAAAAAAAAGAP7/AAAAAAAAAAAFAP7/AAAAAAAAAAAEAP7/AAAAAAAAAAADAP7/AAAAAAAAAAACAP7/AAAAAAAAAAABAP7/AAAAAAAAAAACAP3/AAAAAAAAAAADAP3/AAAAAAAAAAAEAP3/AAAAAAAAAAAFAP3/AAAAAAAAAAAGAP3/AAAAAAAAAAAHAP3/AAAAAAAAAAAHAPz/AAAAAAAAAAAGAPz/AAAAAAAAAAAFAPz/AAAAAAAAAAAEAPz/AAAAAAAAAAADAPz/AAAAAAAAAAACAPz/AAAAAAAAAAADAPv/AAAAAAAAAAAEAPv/AAAAAAAAAAAFAPv/AAAAAAAAAAAGAPv/AAAAAAAAAAAHAPv/AAAAAAAAAAAIAPv/AAAAAAAAAAAIAPr/AAAAAAAAAAAHAPr/AAAAAAAAAAAGAPr/AAAAAAAAAAAFAPr/AAAAAAAAAAAEAPr/AAAAAAAAAAADAPr/AAAAAAAAAAAEAPn/AAAAAAAAAAAFAPn/AAAAAAAAAAAGAPn/AAAAAAAAAAAHAPn/AAAAAAAAAAAIAPn/AAAAAAAAAAAJAPn/AAAAAAAAAAAJAPj/AAAAAAAAAAAIAPj/AAAAAAAAAAAHAPj/AAAAAAAAAAAGAPj/AAAAAAAAAAAFAPj/AAAAAAAAAAAEAPj/AAAAAAAAAAAFAPf/AAAAAAAAAAAGAPf/AAAAAAAAAAAHAPf/AAAAAAAAAAAIAPf/AAAAAAAAAAAJAPf/AAAAAAAAAAAKAPf/AAAAAAAAAAAKAPb/AAAAAAAAAAAJAPb/AAAAAAAAAAAIAPb/AAAAAAAAAAAHAPb/AAAAAAAAAAAGAPb/AAAAAAAAAAAFAPb/AAAAAAAAAAAGAPX/AAAAAAAAAAAHAPX/AAAAAAAAAAAIAPX/AAAAAAAAAAAJAPX/AAAAAAAAAAAKAPX/AAAAAAAAAAALAPX/AAAAAAAAAAALAPT/AAAAAAAAAAAKAPT/AAAAAAAAAAAJAPT/AAAAAAAAAAAIAPT/AAAAAAAAAAAHAPT/AAAAAAAAAAAGAPT/AAAAAAAAAAAHAPP/AAAAAAAAAAAIAPP/AAAAAAAAAAAJAPP/AAAAAAAAAAAKAPP/AAAAAAAAAAALAPP/AAAAAAAAAAAMAPP/AAAAAAAAAAAMAPL/AAAAAAAAAAALAPL/AAAAAAAAAAAKAPL/AAAAAAAAAAAJAPL/AAAAAAAAAAAIAPL/AAAAAAAAAAAHAPL/AAAAAAAAAAAIAPH/AAAAAAAAAAAJAPH/AAAAAAAAAAAJAPD/AAAAAAAAAAAIAPD/AAAAAAAAAAAJAO//AAAAAAAAAAAJAO7/AAAAAAAAAAAKAO7/AAAAAAAAAAAKAO3/AAAAAAAAAAAKAO//AAAAAAAAAAAKAPD/AAAAAAAAAAAKAPH/AAAAAAAAAAALAO3/AAAAAAAAAAALAO7/AAAAAAAAAAALAO//AAAAAAAAAAALAPD/AAAAAAAAAAALAPH/AAAAAAAAAAAMAO3/AAAAAAAAAAAMAO7/AAAAAAAAAAAMAO//AAAAAAAAAAAMAPD/AAAAAAAAAAAMAPH/AAAAAAAAAAANAO3/AAAAAAAAAAANAO7/AAAAAAAAAAANAO//AAAAAAAAAAANAPD/AAAAAAAAAAANAPH/AAAAAAAAAAAOAO3/AAAAAAAAAAAOAO7/AAAAAAAAAAAOAO//AAAAAAAAAAAOAPD/AAAAAAAAAAAOAPH/AAAAAAAAAAAPAO3/AAAAAAAAAAAPAO7/AAAAAAAAAAAPAO//AAAAAAAAAAAPAPD/AAAAAAAAAAAPAPH/AAAAAAAAAAAQAO3/AAAAAAAAAAAQAO7/AAAAAAAAAAAQAO//AAAAAAAAAAAQAPD/AAAAAAAAAAAQAPH/AAAAAAAAAAARAO3/AAAAAAAAAAARAO7/AAAAAAAAAAARAO//AAAAAAAAAAARAPD/AAAAAAAAAAARAPH/AAAAAAAAAAASAO3/AAAAAAAAAAASAO7/AAAAAAAAAAASAO//AAAAAAAAAAASAPD/AAAAAAAAAAASAPH/AAAAAAAAAAATAO3/AAAAAAAAAAATAO7/AAAAAAAAAAATAO//AAAAAAAAAAATAPD/AAAAAAAAAAATAPH/AAAAAAAAAAAUAO3/AAAAAAAAAAAUAO7/AAAAAAAAAAAUAO//AAAAAAAAAAAUAPD/AAAAAAAAAAAUAPH/AAAAAAAAAAAVAO3/AAAAAAAAAAAVAO7/AAAAAAAAAAAVAO//AAAAAAAAAAAVAPD/AAAAAAAAAAAVAPH/AAAAAAAAAAATAPL/AAAAAAAAAAATAPP/AAAAAAAAAAAUAPL/AAAAAAAAAAAUAPP/AAAAAAAAAAAVAPL/AAAAAAAAAAAVAPP/AAAAAAAAAAAWAPL/AAAAAAAAAAAWAPP/AAAAAAAAAAAXAPL/AAAAAAAAAAAXAPP/AAAAAAAAAAAYAPL/AAAAAAAAAAAYAPP/AAAAAAAAAAAWAPH/AAAAAAAAAAAXAPH/AAAAAAAAAAAWAO//AAAAAAAAAAAWAPD/AAAAAAAAAAAXAPD/AAAAAAAAAAAWAO7/AAAAAAAAAAAUAPT/AAAAAAAAAAAUAPX/AAAAAAAAAAAVAPT/AAAAAAAAAAAVAPX/AAAAAAAAAAAWAPT/AAAAAAAAAAAWAPX/AAAAAAAAAAAXAPT/AAAAAAAAAAAXAPX/AAAAAAAAAAAYAPT/AAAAAAAAAAAYAPX/AAAAAAAAAAAZAPT/AAAAAAAAAAAZAPX/AAAAAAAAAAAVAPb/AAAAAAAAAAAVAPf/AAAAAAAAAAAWAPb/AAAAAAAAAAAWAPf/AAAAAAAAAAAXAPb/AAAAAAAAAAAXAPf/AAAAAAAAAAAYAPb/AAAAAAAAAAAYAPf/AAAAAAAAAAAZAPb/AAAAAAAAAAAZAPf/AAAAAAAAAAAaAPb/AAAAAAAAAAAaAPf/AAAAAAAAAAAWAPj/AAAAAAAAAAAWAPn/AAAAAAAAAAAXAPj/AAAAAAAAAAAXAPn/AAAAAAAAAAAYAPj/AAAAAAAAAAAYAPn/AAAAAAAAAAAZAPj/AAAAAAAAAAAZAPn/AAAAAAAAAAAaAPj/AAAAAAAAAAAaAPn/AAAAAAAAAAAbAPj/AAAAAAAAAAAbAPn/AAAAAAAAAAAXAPr/AAAAAAAAAAAXAPv/AAAAAAAAAAAYAPr/AAAAAAAAAAAYAPv/AAAAAAAAAAAZAPr/AAAAAAAAAAAZAPv/AAAAAAAAAAAaAPr/AAAAAAAAAAAaAPv/AAAAAAAAAAAbAPr/AAAAAAAAAAAbAPv/AAAAAAAAAAAcAPr/AAAAAAAAAAAcAPv/AAAAAAAAAAAYAPz/AAAAAAAAAAAYAP3/AAAAAAAAAAAZAPz/AAAAAAAAAAAZAP3/AAAAAAAAAAAaAPz/AAAAAAAAAAAaAP3/AAAAAAAAAAAbAPz/AAAAAAAAAAAbAP3/AAAAAAAAAAAcAPz/AAAAAAAAAAAcAP3/AAAAAAAAAAAdAPz/AAAAAAAAAAAdAP3/AAAAAAAAAAAZAP7/AAAAAAAAAAAaAP7/AAAAAAAAAAAbAP7/AAAAAAAAAAAcAP7/AAAAAAAAAAAdAP7/AAAAAAAAAAAeAP7/AAAAAAAAAAAIAP//AAAAAAAAAAAJAP//AAAAAAAAAAAJAP7/AAAAAAAAAAAIAP7/AAAAAAAAAAAJAP3/AAAAAAAAAAAKAP3/AAAAAAAAAAAKAPz/AAAAAAAAAAAJAPz/AAAAAAAAAAAKAPv/AAAAAAAAAAALAPv/AAAAAAAAAAALAPr/AAAAAAAAAAAKAPr/AAAAAAAAAAALAPn/AAAAAAAAAAAMAPn/AAAAAAAAAAAMAPj/AAAAAAAAAAALAPj/AAAAAAAAAAAMAPf/AAAAAAAAAAANAPf/AAAAAAAAAAANAPb/AAAAAAAAAAAMAPb/AAAAAAAAAAANAPX/AAAAAAAAAAAOAPX/AAAAAAAAAAAOAPT/AAAAAAAAAAANAPT/AAAAAAAAAAAXAP//AAAAAAAAAAAWAP//AAAAAAAAAAAWAP7/AAAAAAAAAAAXAP7/AAAAAAAAAAAWAP3/AAAAAAAAAAAVAP3/AAAAAAAAAAAVAPz/AAAAAAAAAAAWAPz/AAAAAAAAAAAVAPv/AAAAAAAAAAAUAPv/AAAAAAAAAAAUAPr/AAAAAAAAAAAVAPr/AAAAAAAAAAAUAPn/AAAAAAAAAAATAPn/AAAAAAAAAAATAPj/AAAAAAAAAAAUAPj/AAAAAAAAAAATAPf/AAAAAAAAAAASAPf/AAAAAAAAAAASAPb/AAAAAAAAAAATAPb/AAAAAAAAAAASAPX/AAAAAAAAAAARAPX/AAAAAAAAAAARAPT/AAAAAAAAAAASAPT/AAAAAAAAAAARAPP/AAAAAAAAAAAQAPP/AAAAAAAAAAAPAPP/AAAAAAAAAAAOAPP/AAAAAAAAAAAPAPT/AAAAAAAAAAAQAPT/AAAAAAAAAAA=")
+tile_set = SubResource("TileSet_qwe4u")
+
+[node name="Walls" type="StaticBody2D" parent="." unique_id=1734281325]
+collision_layer = 16
+collision_mask = 17
+
+[node name="Bottom" type="CollisionShape2D" parent="Walls" unique_id=632862193]
+position = Vector2(80, 18)
+shape = SubResource("RectangleShape2D_cvx7v")
+
+[node name="Bottom2" type="CollisionShape2D" parent="Walls" unique_id=702044302]
+position = Vector2(432, 18)
+shape = SubResource("RectangleShape2D_cvx7v")
+
+[node name="Top" type="CollisionShape2D" parent="Walls" unique_id=1451958246]
+position = Vector2(256, -338)
+shape = SubResource("RectangleShape2D_x0xbm")
+
+[node name="Top2" type="CollisionShape2D" parent="Walls" unique_id=99197634]
+position = Vector2(256, -161)
+shape = SubResource("RectangleShape2D_nbjbb")
+
+[node name="Right" type="CollisionShape2D" parent="Walls" unique_id=675968412]
+position = Vector2(442.51004, -178.93727)
+rotation = -0.46425754
+shape = SubResource("RectangleShape2D_a167k")
+
+[node name="Right2" type="CollisionShape2D" parent="Walls" unique_id=1853853666]
+position = Vector2(312.9495, -70.2243)
+rotation = -0.46425754
+shape = SubResource("RectangleShape2D_3noa5")
+
+[node name="Left" type="CollisionShape2D" parent="Walls" unique_id=1813563050]
+position = Vector2(69.51004, -178.93726)
+rotation = 0.46425754
+shape = SubResource("RectangleShape2D_0limo")
+
+[node name="Left2" type="CollisionShape2D" parent="Walls" unique_id=273132174]
+position = Vector2(199.01508, -70.11635)
+rotation = 0.46425754
+shape = SubResource("RectangleShape2D_4djbm")
+
+[node name="Player" parent="." unique_id=733170964 instance=ExtResource("3_3noa5")]
+position = Vector2(112, -78)
+collision_layer = 17
+collision_mask = 17
+
+[node name="PushLaserPointer" parent="." unique_id=829949379 instance=ExtResource("4_0limo")]
+position = Vector2(217, -206)
+rotation = 0.46425757
+linear_damp = 1.5
+max_length = 448.0
+color = 2
+
+[node name="PushTrack" parent="." unique_id=1968579405 node_paths=PackedStringArray("start_shape", "end_shape", "left_shape", "right_shape") instance=ExtResource("5_4djbm")]
+position = Vector2(221, -215)
+rotation = 2.035054
+start_shape = NodePath("Start")
+end_shape = NodePath("End")
+left_shape = NodePath("Left")
+right_shape = NodePath("Right")
+
+[node name="Start" type="CollisionShape2D" parent="PushTrack" unique_id=383178268]
+position = Vector2(0, -0.22387695)
+shape = SubResource("RectangleShape2D_l344i")
+
+[node name="End" type="CollisionShape2D" parent="PushTrack" unique_id=1253942090]
+position = Vector2(80.00012, -0.04912567)
+shape = SubResource("RectangleShape2D_gjbwa")
+
+[node name="Left" type="CollisionShape2D" parent="PushTrack" unique_id=2003993718]
+position = Vector2(39.79538, -10.366417)
+shape = SubResource("RectangleShape2D_m50m4")
+
+[node name="Right" type="CollisionShape2D" parent="PushTrack" unique_id=1755475251]
+position = Vector2(40.031494, 10.341812)
+shape = SubResource("RectangleShape2D_64xwp")
+
+[node name="PushLaserPointer2" parent="." unique_id=681307694 instance=ExtResource("4_0limo")]
+position = Vector2(330, -120.99999)
+rotation = 2.677335
+linear_damp = 1.5
+max_length = 448.0
+color = 1
+
+[node name="PushTrack2" parent="." unique_id=1939313173 node_paths=PackedStringArray("start_shape", "end_shape", "left_shape", "right_shape") instance=ExtResource("5_4djbm")]
+position = Vector2(325, -130)
+rotation = 1.1065388
+start_shape = NodePath("Start")
+end_shape = NodePath("End")
+left_shape = NodePath("Left")
+right_shape = NodePath("Right")
+
+[node name="Start" type="CollisionShape2D" parent="PushTrack2" unique_id=1983576478]
+position = Vector2(0, 4.3711387e-07)
+shape = SubResource("RectangleShape2D_kl7rv")
+
+[node name="End" type="CollisionShape2D" parent="PushTrack2" unique_id=827454997]
+position = Vector2(53.665627, 0.03272605)
+shape = SubResource("RectangleShape2D_gs3xi")
+
+[node name="Left" type="CollisionShape2D" parent="PushTrack2" unique_id=542394288]
+position = Vector2(26.847725, -10.000061)
+shape = SubResource("RectangleShape2D_fd4ii")
+
+[node name="Right" type="CollisionShape2D" parent="PushTrack2" unique_id=1976517648]
+position = Vector2(26.842247, 10.195465)
+shape = SubResource("RectangleShape2D_bar3u")
+
+[node name="SensorExit" parent="." unique_id=611996678 node_paths=PackedStringArray("detector") instance=ExtResource("7_kl7rv")]
+position = Vector2(88, -28)
+detector = NodePath("../LightDetector")
+next_scene = "uid://wywpidv415sv"
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=2016238181]
+
+[node name="Interact" parent="UI" unique_id=1971877446 instance=ExtResource("8_gs3xi")]
+
+[node name="Pause" parent="UI" unique_id=1620212949 instance=ExtResource("9_fd4ii")]
+
+[node name="AddGate" parent="." unique_id=1026326171 node_paths=PackedStringArray("interact_ui") instance=ExtResource("11_n18vj")]
+position = Vector2(307, -163)
+interact_ui = NodePath("../UI/Interact")
+
+[node name="AddGate2" parent="." unique_id=278080663 node_paths=PackedStringArray("interact_ui") instance=ExtResource("11_n18vj")]
+position = Vector2(354, -67)
+interact_ui = NodePath("../UI/Interact")
+
+[node name="SubtractGate3" parent="." unique_id=1420098719 node_paths=PackedStringArray("interact_ui") instance=ExtResource("12_ptic3")]
+position = Vector2(147, -28)
+rotation = 3.1415927
+interact_ui = NodePath("../UI/Interact")
+
+[node name="LightDetector" parent="." unique_id=1048809562 node_paths=PackedStringArray("interact_ui") instance=ExtResource("13_st1aw")]
+position = Vector2(466, -67)
+rotation = 1.1065388
+show_output = false
+expected_color = 2
+interact_ui = NodePath("../UI/Interact")

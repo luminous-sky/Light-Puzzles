@@ -54,7 +54,7 @@ size = Vector2(87, 8)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kahfh"]
 size = Vector2(87, 8)
 
-[node name="Shaped1" type="Node2D" unique_id=1650180587 node_paths=PackedStringArray("level_exit")]
+[node name="Shaped2" type="Node2D" unique_id=1650180587 node_paths=PackedStringArray("level_exit")]
 script = ExtResource("1_x0xbm")
 level_exit = NodePath("SensorExit")
 
@@ -165,7 +165,7 @@ color = 2
 [node name="SensorExit" parent="." unique_id=611996678 node_paths=PackedStringArray("detector") instance=ExtResource("7_ks3d7")]
 position = Vector2(88, -28)
 detector = NodePath("../LightDetector")
-next_scene = "uid://wywpidv415sv"
+next_scene = "uid://d4b5g1gv2qdwt"
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=2016238181]
 
