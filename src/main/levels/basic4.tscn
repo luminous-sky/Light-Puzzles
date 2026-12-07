@@ -167,13 +167,15 @@ scale = Vector2(0.99999994, 0.99999994)
 position = Vector2(102.99997, -149.00006)
 rotation = -3.926991
 
-[node name="SubtractGate" parent="." unique_id=1035476307 instance=ExtResource("15_ki3uj")]
+[node name="SubtractGate" parent="." unique_id=1035476307 node_paths=PackedStringArray("interact_ui") instance=ExtResource("15_ki3uj")]
 position = Vector2(271, -278)
 rotation = 1.5707964
+interact_ui = NodePath("../UI/Interact")
 
-[node name="SubtractGate3" parent="." unique_id=1420098719 instance=ExtResource("15_ki3uj")]
+[node name="SubtractGate3" parent="." unique_id=1420098719 node_paths=PackedStringArray("interact_ui") instance=ExtResource("15_ki3uj")]
 position = Vector2(104, -131)
 rotation = 1.5707964
+interact_ui = NodePath("../UI/Interact")
 
 [node name="AddGate2" parent="." unique_id=1557969805 node_paths=PackedStringArray("interact_ui") instance=ExtResource("14_meao5")]
 position = Vector2(257, -249)

@@ -88,10 +88,12 @@ position = Vector2(101, -157)
 
 [node name="Pause" parent="UI" unique_id=1620212949 instance=ExtResource("10_jqiid")]
 
-[node name="SubtractGate" parent="." unique_id=1614590575 instance=ExtResource("11_31qvx")]
+[node name="SubtractGate" parent="." unique_id=1614590575 node_paths=PackedStringArray("interact_ui") instance=ExtResource("11_31qvx")]
 position = Vector2(153, -221)
 rotation = 1.5707964
+interact_ui = NodePath("../UI/Interact")
 
-[node name="SubtractGate2" parent="." unique_id=1682994554 instance=ExtResource("11_31qvx")]
+[node name="SubtractGate2" parent="." unique_id=1682994554 node_paths=PackedStringArray("interact_ui") instance=ExtResource("11_31qvx")]
 position = Vector2(153, -109)
 rotation = 1.5707964
+interact_ui = NodePath("../UI/Interact")

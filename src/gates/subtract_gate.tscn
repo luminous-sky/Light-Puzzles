@@ -4,15 +4,30 @@
 [ext_resource type="Texture2D" uid="uid://crvgbdwedva7l" path="res://assets/color_sub.png" id="2_q0aes"]
 [ext_resource type="PackedScene" uid="uid://c452n4sularn0" path="res://laser/laser_color.tscn" id="3_g6s3m"]
 
+[sub_resource type="Gradient" id="Gradient_wit0i"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0.018072288, 1)
+colors = PackedColorArray(1, 1, 0.43137255, 1, 1, 1, 0.43137255, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_q0aes"]
+gradient = SubResource("Gradient_wit0i")
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h0och"]
 size = Vector2(12, 12)
 
 [node name="SubtractGate" type="RigidBody2D" unique_id=278080663]
 z_index = 2
+input_pickable = true
 contact_monitor = true
 max_contacts_reported = 8
 script = ExtResource("1_q0aes")
 metadata/_custom_type_script = "uid://xwupwhmn0lqn"
+
+[node name="SelectSprite" type="Sprite2D" parent="." unique_id=1124802100]
+visible = false
+position = Vector2(-5.9604645e-07, 0)
+scale = Vector2(0.21875, 0.21875)
+texture = SubResource("GradientTexture2D_q0aes")
 
 [node name="Block" type="Sprite2D" parent="." unique_id=110020789]
 texture = ExtResource("2_q0aes")
@@ -26,3 +41,7 @@ position = Vector2(8, 0)
 [node name="RayCast" type="RayCast2D" parent="." unique_id=1699795141]
 position = Vector2(8, 0)
 target_position = Vector2(16, 0)
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

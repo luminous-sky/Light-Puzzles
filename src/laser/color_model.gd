@@ -35,3 +35,8 @@ static func split_rgb(c: RGB) -> Array[RGB]:
 		(c & RGB.CYAN) as RGB,
 		(c & RGB.WHITE) as RGB,
 	]
+
+
+## Inverts an RGB color
+static func invert_rgb(c: RGB) -> RGB:
+	return sub_rgb(RGB.WHITE, c)

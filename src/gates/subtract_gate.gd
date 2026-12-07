@@ -1,4 +1,16 @@
+class_name SubtractGate
 extends Gate
+
+
+## The interact UI to use to display information about the add gate.
+@export var interact_ui: Interact = null
+
+
+func _ready() -> void:
+	if not interact_ui:
+		print("Missing interact UI in subtract gate!")
+	
+	super._ready()
 
 
 func get_output() -> LaserColor.LASER_COLOR:
@@ -16,3 +28,19 @@ func get_output() -> LaserColor.LASER_COLOR:
 		return LaserColor.LASER_COLOR.NONE
 	
 	return res as LaserColor.LASER_COLOR
+
+
+func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
+	if not event.is_action_pressed("interact"):
+		return
+	
+	if interact_ui:
+		interact_ui.set_current_node(self)
+
+
+func _on_mouse_entered() -> void:
+	$SelectSprite.visible = true
+
+
+func _on_mouse_exited() -> void:
+	$SelectSprite.visible = false
