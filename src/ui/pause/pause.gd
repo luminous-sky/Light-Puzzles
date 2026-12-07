@@ -23,6 +23,13 @@ func _on_resume_pressed() -> void:
 	get_tree().paused = false
 
 
+func _on_restart_pressed() -> void:
+	$MenuBackground.visible = false
+	$Shadow.visible = false
+	get_tree().paused = false
+	get_tree().reload_current_scene()
+
+
 func _on_menu_pressed() -> void:
 	$MenuBackground.visible = false
 	$Shadow.visible = false
