@@ -1,0 +1,11 @@
+Maybe the puzzles have gotten a bit more complicated with color addition, but now we also have...
+
+The subtract gate!
+
+Subtracting colors is the opposite of adding colors together. For example, yellow is a combination of red and green, so yellow minus red gives green!
+
+By default, the subtract gate starts with white light, or a combination of all colors. Thus, shining a red laser on a subtract gate gives cyan (blue + green).
+
+Right now, red and blue light are being shined on the subtract gate below. Clicking on the subtract gate shows this with two color wheels which can make it easier to visualize.
+
+Right now, the detector wants blue light which means that red and green light need to be shined on the subtract gate. Try to solve this room based on what you've learned!
