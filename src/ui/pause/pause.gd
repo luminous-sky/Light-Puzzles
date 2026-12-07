@@ -40,3 +40,7 @@ func _on_menu_pressed() -> void:
 		return
 	
 	Transition.transition_scene(main_menu)
+
+
+func _on_volume_pressed() -> void:
+	$Settings.visible = true
