@@ -2,7 +2,7 @@
 
 A puzzle game built in Godot based around lasers and color mixing.
 
-Currently, the game lacks polished levels and mechanics which may make level difficulties vary unexpectedly.
+Currently, the game has basic puzzle features like laser pointers, detectors, RGB color addition and subtraction, and a color wheel to visualize these features. However it lacks polished levels and mechanics which may make level difficulties vary unexpectedly.
 
 ![Sample picture of pushed boxes](./screenshots/boxes.jpg)
 ![Sample picture of a laser puzzle](./screenshots/sliding_puzzle.jpg)
