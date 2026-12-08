@@ -9,7 +9,9 @@
 [ext_resource type="PackedScene" uid="uid://bm2o37xuoeew" path="res://globals/interact/interact.tscn" id="8_gs3xi"]
 [ext_resource type="PackedScene" uid="uid://c8j8pqwgkehpc" path="res://ui/pause/pause.tscn" id="9_fd4ii"]
 [ext_resource type="PackedScene" uid="uid://cwhagnkmmim12" path="res://gates/add_gate.tscn" id="11_n18vj"]
+[ext_resource type="PackedScene" uid="uid://c61dqmjejmjks" path="res://laser/laser_pointer.tscn" id="12_bmpyf"]
 [ext_resource type="PackedScene" uid="uid://clr3mdwjbe17g" path="res://gates/subtract_gate.tscn" id="12_ptic3"]
+[ext_resource type="PackedScene" uid="uid://cg2t7kagpoyf7" path="res://objects/reflector.tscn" id="13_cvx7v"]
 [ext_resource type="PackedScene" uid="uid://ckpu047yggpet" path="res://detectors/light_detector.tscn" id="13_st1aw"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_c651c"]
@@ -152,7 +154,7 @@ shape = SubResource("RectangleShape2D_64xwp")
 position = Vector2(330, -120.99999)
 rotation = 2.677335
 linear_damp = 1.5
-max_length = 448.0
+max_length = 768.0
 color = 1
 
 [node name="PushTrack2" parent="." unique_id=1939313173 node_paths=PackedStringArray("start_shape", "end_shape", "left_shape", "right_shape") instance=ExtResource("5_4djbm")]
@@ -192,20 +194,45 @@ next_scene = "uid://wywpidv415sv"
 
 [node name="AddGate" parent="." unique_id=1026326171 node_paths=PackedStringArray("interact_ui") instance=ExtResource("11_n18vj")]
 position = Vector2(307, -163)
+rotation = -1.5707964
 interact_ui = NodePath("../UI/Interact")
 
-[node name="AddGate2" parent="." unique_id=278080663 node_paths=PackedStringArray("interact_ui") instance=ExtResource("11_n18vj")]
-position = Vector2(354, -67)
+[node name="AddGate3" parent="." unique_id=278080663 node_paths=PackedStringArray("interact_ui") instance=ExtResource("11_n18vj")]
+position = Vector2(307, -307)
 interact_ui = NodePath("../UI/Interact")
 
 [node name="SubtractGate3" parent="." unique_id=1420098719 node_paths=PackedStringArray("interact_ui") instance=ExtResource("12_ptic3")]
 position = Vector2(147, -28)
 rotation = 3.1415927
 interact_ui = NodePath("../UI/Interact")
+max_length = 768.0
 
 [node name="LightDetector" parent="." unique_id=1048809562 node_paths=PackedStringArray("interact_ui") instance=ExtResource("13_st1aw")]
-position = Vector2(466, -67)
+position = Vector2(460.99997, -67)
 rotation = 1.1065388
 show_output = false
-expected_color = 2
+expected_color = 7
+interact_ui = NodePath("../UI/Interact")
+
+[node name="LaserPointer" parent="." unique_id=988237992 instance=ExtResource("12_bmpyf")]
+position = Vector2(162, -64.00001)
+rotation = 2.035054
+max_length = 768.0
+color = 2
+
+[node name="Reflector" parent="." unique_id=271614537 instance=ExtResource("13_cvx7v")]
+position = Vector2(22, -27)
+rotation = 1.0082121
+
+[node name="Reflector2" parent="." unique_id=138429029 instance=ExtResource("13_cvx7v")]
+position = Vector2(169.00002, -305.99997)
+rotation = -0.54148185
+
+[node name="Reflector3" parent="." unique_id=279788425 instance=ExtResource("13_cvx7v")]
+position = Vector2(349, -309)
+rotation = 0.5235988
+
+[node name="SubtractGate" parent="." unique_id=1373456437 node_paths=PackedStringArray("interact_ui") instance=ExtResource("12_ptic3")]
+position = Vector2(450, -27)
+rotation = 3.1415927
 interact_ui = NodePath("../UI/Interact")
