@@ -1,11 +1,9 @@
 [gd_scene format=3 uid="uid://kki2ay2xbips"]
 
 [ext_resource type="Script" uid="uid://c4t3ftcnk3wh5" path="res://objects/splitter.gd" id="1_4b0ri"]
+[ext_resource type="Texture2D" uid="uid://bg6xh5bbfsw05" path="res://assets/splitter.png" id="2_vfyat"]
 [ext_resource type="Script" uid="uid://xwupwhmn0lqn" path="res://laser/laser_pointer.gd" id="3_vdqnp"]
 [ext_resource type="PackedScene" uid="uid://c452n4sularn0" path="res://laser/laser_color.tscn" id="4_q706q"]
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_4b0ri"]
-size = Vector2(24, 8)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_agid5"]
 size = Vector2(24, 8)
@@ -15,7 +13,7 @@ z_index = 2
 script = ExtResource("1_4b0ri")
 
 [node name="Block" type="Sprite2D" parent="." unique_id=870472454]
-texture = SubResource("PlaceholderTexture2D_4b0ri")
+texture = ExtResource("2_vfyat")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=919120322]
 shape = SubResource("RectangleShape2D_agid5")
