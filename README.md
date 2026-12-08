@@ -10,7 +10,11 @@ Currently, the game has basic puzzle features like laser pointers, detectors, RG
 
 ## Running
 
-Releases of the game can be found on its [itch.io page](https://fractured-sky.itch.io/light-puzzles).
+Releases of the game, including a web version, can be found on its [itch.io page](https://fractured-sky.itch.io/light-puzzles). Desktop versions of the game can be downloaded, extracted, and ran from these releases.
+
+To control the character, use WASD or Arrow Keys to move.
+
+Click to interact with buttons, light detectors, or color gates.
 
 ## Exporting
 
